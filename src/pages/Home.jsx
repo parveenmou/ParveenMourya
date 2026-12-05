@@ -6,6 +6,14 @@ import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion.js'
 import usePageMeta from '../hooks/usePageMeta.js'
 import { SectionHead, StatsGrid } from '../components/ui.jsx'
 import {
+  FaqSection,
+  OfferSection,
+  ProcessSection,
+  SystemsSection,
+  TestimonialsSection,
+} from '../components/HomeSections.jsx'
+import { WHATSAPP_AUDIT } from '../data/contact.js'
+import {
   TYPEWRITER_WORDS,
   HERO_METRICS,
   HERO_BADGES,
@@ -133,7 +141,7 @@ function RoleTicker() {
 export default function Home() {
   usePageMeta(
     'Mr. Parveen Kumar | Web Developer & Meta Ads Manager',
-    'Parveen Kumar builds scalable, conversion-focused websites and runs profitable Meta, Google & YouTube ads, plus AI automation that drives real revenue.',
+    'Parveen Kumar helps clothing and e-commerce brands sell more with Shopify websites and Meta Ads, and run smoother with AI automation like WhatsApp billing and inventory systems.',
   )
 
   return (
@@ -164,8 +172,8 @@ export default function Home() {
               style={{ '--d': '80ms' }}
               className="mt-7 font-display text-[clamp(2.6rem,6vw,5.25rem)] font-semibold leading-[0.98] tracking-tight text-fg"
             >
-              I build scalable websites &amp; run{' '}
-              <span className="serif-accent text-[1.1em]">profitable ads.</span>
+              I build websites, run ads &amp;{' '}
+              <span className="serif-accent text-[1.1em]">automate the rest.</span>
             </h1>
 
             <p
@@ -173,8 +181,8 @@ export default function Home() {
               style={{ '--d': '160ms' }}
               className="mt-7 max-w-xl text-lg leading-relaxed text-fg-2 sm:text-xl"
             >
-              Stop hiring two different agencies. I bridge the gap between high-end design and
-              performance marketing to drive real revenue.
+              I help clothing and e-commerce brands sell more with Shopify and Meta Ads — then run
+              smoother with AI automation, from WhatsApp billing to inventory systems.
             </p>
 
             <div data-reveal style={{ '--d': '230ms' }} className="mt-8 flex items-baseline gap-3 text-sm">
@@ -182,13 +190,14 @@ export default function Home() {
             </div>
 
             <div data-reveal style={{ '--d': '300ms' }} className="mt-10 flex flex-wrap gap-3">
-              <Link to="/projects" className="btn btn-primary">
-                View my work
+              <a href={WHATSAPP_AUDIT} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                Get a free audit
                 <ArrowUpRight className="size-4" />
-              </Link>
-              <a href="#services" className="btn btn-ghost">
-                Explore services
+                <span className="sr-only"> (opens WhatsApp in a new tab)</span>
               </a>
+              <Link to="/projects" className="btn btn-ghost">
+                View my work
+              </Link>
             </div>
 
             <ul data-reveal style={{ '--d': '360ms' }} className="mt-10 flex flex-wrap gap-2.5">
@@ -359,6 +368,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ===== SYSTEMS I'VE BUILT ===== */}
+      <SystemsSection />
+
       {/* ===== SELECTED WORK ===== */}
       <section id="work" className="border-t border-line bg-ink-2/60 py-20 lg:py-28">
         <div className="wrap">
@@ -384,6 +396,12 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ===== HOW I WORK / PROOF / OFFER / FAQ ===== */}
+      <ProcessSection />
+      <TestimonialsSection />
+      <OfferSection />
+      <FaqSection />
     </>
   )
 }

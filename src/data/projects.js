@@ -72,6 +72,22 @@ export const FEATURED = [
     status: 'Internal tool · In development',
   },
   {
+    title: 'Confidence Clothing – WhatsApp Billing & Reports Automation',
+    desc: 'Automation that creates bills and reports and sends them to customers on WhatsApp — no manual sending. Built with AI-assisted coding to remove a repetitive daily task from the team.',
+    tags: ['WhatsApp Automation', 'Billing', 'Reports', 'AI-Assisted Build'],
+    outcome: 'Customers receive bills and reports automatically.',
+    link: null,
+    status: 'Internal tool',
+  },
+  {
+    title: 'Confidence Clothing – Inventory Management System',
+    desc: 'A web-based inventory system that keeps stock in one place and updates as items move, so the whole team works from the same numbers.',
+    tags: ['Inventory', 'Web Tool', 'Operations', 'AI-Assisted Build'],
+    outcome: 'One reliable view of stock, with fewer manual updates.',
+    link: null,
+    status: 'Internal tool',
+  },
+  {
     title: 'Confidence Clothing – WhatsApp Task Scheduler',
     desc: 'Automated task and notification system integrating WhatsApp, Google Sheets, and App Script for real-time alerts.',
     tags: ['WhatsApp Integration', 'Task Scheduler', 'Google Sheets', 'App Script', 'Custom Automation'],

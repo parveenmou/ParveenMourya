@@ -74,6 +74,18 @@ relevant array there instead of touching JSX.
    desktop, ~560 px wide for mobile; crop out any phone status bar / URL bar first).
 2. Add an entry to `FEATURED_PROJECTS` in `src/data/home.js`.
 
+### Editing the Home page sections
+
+All of this lives in [`src/data/home.js`](src/data/home.js):
+
+| Section | Export | Notes |
+| --- | --- | --- |
+| Systems I've built | `SYSTEMS`, `MORE_SYSTEMS` | Add `image: '/assets/work/….webp'` to show a real screenshot instead of the illustrative mock. Add `metrics: [{ value, label }]` to show real numbers. Never use real customer data in screenshots. |
+| How I work | `PROCESS_STEPS` | |
+| Kind words | `TESTIMONIALS` | Empty = section hidden. Add `{ quote, name, role }` to show it. |
+| Free-audit banner | `OFFER` | The WhatsApp link's pre-typed message is `WHATSAPP_AUDIT` in `src/data/contact.js`. |
+| FAQ | `FAQS` | |
+
 ## 🌍 Deploying
 
 This is a single-page app. On static hosts, add a catch-all rewrite to `index.html`
