@@ -1,17 +1,40 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { X } from 'lucide-react'
 import ContactButtons from './ContactButtons.jsx'
 
+const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+
 export default function ContactModal({ open, onClose }) {
-  // Close on Escape + lock body scroll while open.
+  const dialogRef = useRef(null)
+  const closeRef = useRef(null)
+
+  // Esc to close, scroll lock, focus trap, and focus restore.
   useEffect(() => {
     if (!open) return
-    const onKey = (e) => e.key === 'Escape' && onClose()
+    const previouslyFocused = document.activeElement
+    closeRef.current?.focus()
+
+    const onKey = (e) => {
+      if (e.key === 'Escape') return onClose()
+      if (e.key !== 'Tab') return
+      const items = dialogRef.current?.querySelectorAll(FOCUSABLE)
+      if (!items?.length) return
+      const first = items[0]
+      const last = items[items.length - 1]
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
     document.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
     return () => {
       document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = 'auto'
+      document.body.style.overflow = ''
+      previouslyFocused?.focus?.()
     }
   }, [open, onClose])
 
@@ -20,27 +43,33 @@ export default function ContactModal({ open, onClose }) {
   return (
     <div
       onClick={(e) => e.target === e.currentTarget && onClose()}
-      className="fixed inset-0 z-[500] flex items-start justify-center overflow-y-auto bg-black/90 backdrop-blur-md px-3 py-6"
+      className="fixed inset-0 z-[500] flex items-start justify-center overflow-y-auto bg-black/80 px-3 py-6 backdrop-blur-md sm:items-center"
     >
-      <div className="relative w-[min(1100px,95vw)] my-auto rounded-3xl border border-gray-700 bg-gradient-to-b from-[#1a1a2e] to-[#0f0f1a] p-6 sm:p-8 shadow-2xl">
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contact-title"
+        className="modal-in relative my-auto w-full max-w-3xl rounded-3xl border border-line-2 bg-ink-2 p-6 shadow-2xl sm:p-10"
+      >
         <button
+          ref={closeRef}
           onClick={onClose}
           aria-label="Close"
-          className="absolute top-4 right-4 w-9 h-9 flex items-center justify-center rounded-full bg-[#2a2a3e] border border-gray-600 text-white hover:bg-[#3a3a4e] hover:scale-110 transition-all"
+          className="absolute right-4 top-4 grid size-10 place-items-center rounded-full border border-line-2 text-fg transition-colors hover:bg-white/10"
         >
-          <X className="w-5 h-5" />
+          <X className="size-5" />
         </button>
 
-        <div className="text-center mb-10 mt-2">
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-2">
-            Let's{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-yellow-500">
-              Connect
-            </span>
+        <div className="mb-8 pr-12">
+          <span className="eyebrow">Get in touch</span>
+          <h2
+            id="contact-title"
+            className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-fg sm:text-5xl"
+          >
+            Let's <span className="serif-accent text-[1.1em]">connect.</span>
           </h2>
-          <p className="text-gray-400 text-sm">
-            Ready to start your project? Choose your preferred way to reach out.
-          </p>
+          <p className="mt-3 text-fg-2">Ready to start your project? Pick whichever channel suits you.</p>
         </div>
 
         <ContactButtons />

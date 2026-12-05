@@ -1,283 +1,385 @@
 import { Link } from 'react-router-dom'
-import {
-  ArrowUpRight,
-  TrendingUp,
-  LayoutGrid,
-  ShieldCheck,
-  ShoppingBag,
-} from 'lucide-react'
+import { ArrowUpRight, Lock } from 'lucide-react'
 import asset from '../utils/asset.js'
 import useTypewriter from '../hooks/useTypewriter.js'
-import useScrollReveal from '../hooks/useScrollReveal.js'
+import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion.js'
 import usePageMeta from '../hooks/usePageMeta.js'
+import { SectionHead, StatsGrid } from '../components/ui.jsx'
 import {
   TYPEWRITER_WORDS,
+  HERO_METRICS,
+  HERO_BADGES,
   STATS_BAR,
+  TOOLS,
   SERVICES,
   FEATURED_PROJECTS,
-  TAG_COLORS,
 } from '../data/home.js'
+
+/* ---------- Project visuals ---------- */
+
+function BrowserFrame({ src, domain, title }) {
+  return (
+    <div className="overflow-hidden rounded-2xl border border-line-2 bg-ink-3 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.85)] transition-transform duration-700 ease-out group-hover:-translate-y-1.5">
+      <div className="flex items-center gap-3 border-b border-line bg-ink-4 px-4 py-3">
+        <span className="flex gap-1.5" aria-hidden="true">
+          <i className="size-2.5 rounded-full bg-white/15" />
+          <i className="size-2.5 rounded-full bg-white/15" />
+          <i className="size-2.5 rounded-full bg-white/15" />
+        </span>
+        <span className="mx-auto flex min-w-0 max-w-[70%] flex-1 items-center justify-center gap-1.5 rounded-full bg-ink px-3 py-1 text-xs text-fg-3">
+          <Lock className="size-3 shrink-0" />
+          <span className="truncate">{domain}</span>
+        </span>
+        <span className="w-9" aria-hidden="true" />
+      </div>
+      <div className="aspect-[11/10] overflow-hidden bg-ink-3">
+        <img
+          src={asset(src)}
+          alt={`${title} website — desktop view`}
+          loading="lazy"
+          decoding="async"
+          className="size-full object-cover object-top transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+        />
+      </div>
+    </div>
+  )
+}
+
+function PhoneFrame({ src, title, side }) {
+  return (
+    <div
+      className={`absolute -bottom-6 w-[23%] min-w-[78px] overflow-hidden rounded-[1.25rem] border-[4px] border-ink-4 bg-ink-4 shadow-[0_20px_50px_rgb(0_0_0/0.7)] ring-1 ring-line-2 transition-transform duration-700 ease-out group-hover:-translate-y-3 sm:rounded-[1.6rem] sm:border-[5px] ${
+        side === 'left' ? 'left-3 sm:left-8' : 'right-3 sm:right-8'
+      }`}
+    >
+      <img
+        src={asset(src)}
+        alt={`${title} website — mobile view`}
+        loading="lazy"
+        decoding="async"
+        className="block aspect-[560/1073] w-full object-cover object-top"
+      />
+    </div>
+  )
+}
+
+function ProjectCase({ p, index }) {
+  const flip = index % 2 === 1
+  return (
+    <article data-reveal className="group grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+      {/* Visual: mouse users can click it; keyboard / screen-reader users get the CTA below. */}
+      <a
+        href={p.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        tabIndex={-1}
+        aria-hidden="true"
+        className={`relative block pb-6 lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}
+      >
+        <div className="pointer-events-none absolute -inset-4 rounded-[2rem] bg-accent/0 blur-3xl transition-colors duration-700 group-hover:bg-accent/[0.09]" />
+        <div className="relative">
+          <BrowserFrame src={p.desktop} domain={p.domain} title={p.title} />
+          <PhoneFrame src={p.mobile} title={p.title} side={flip ? 'left' : 'right'} />
+        </div>
+      </a>
+
+      <div className="lg:col-span-5">
+        <div className="flex items-center gap-3 text-sm text-fg-3">
+          <span className="font-display tabular-nums text-fg-2">0{index + 1}</span>
+          <span className="h-px w-8 bg-line-2" aria-hidden="true" />
+          <span>{p.domain}</span>
+        </div>
+        <h3 className="mt-5 font-display text-3xl font-semibold leading-tight tracking-tight text-fg sm:text-4xl">
+          {p.title}
+        </h3>
+        <p className="mt-4 leading-relaxed text-fg-2">{p.desc}</p>
+        <ul className="mt-6 flex flex-wrap gap-2">
+          {p.tags.map((t) => (
+            <li key={t} className="chip">
+              {t}
+            </li>
+          ))}
+        </ul>
+        <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-8">
+          Visit live site
+          <ArrowUpRight className="size-4" />
+          <span className="sr-only"> — {p.title} (opens in a new tab)</span>
+        </a>
+      </div>
+    </article>
+  )
+}
+
+/* Isolated so the per-keystroke state updates re-render only this line, not the whole page. */
+function RoleTicker() {
+  const reduced = usePrefersReducedMotion()
+  const typed = useTypewriter(TYPEWRITER_WORDS)
+  return (
+    <>
+      <span className="font-medium uppercase tracking-[0.16em] text-fg-3">I am a</span>
+      {reduced ? (
+        <span className="font-display text-lg text-fg">{TYPEWRITER_WORDS.join(' · ')}</span>
+      ) : (
+        <span className="caret font-display text-xl text-fg" aria-label={TYPEWRITER_WORDS.join(', ')}>
+          <span aria-hidden="true">{typed}</span>
+        </span>
+      )}
+    </>
+  )
+}
+
+/* ---------- Page ---------- */
 
 export default function Home() {
   usePageMeta(
     'Mr. Parveen Kumar | Web Developer & Meta Ads Manager',
     'Parveen Kumar builds scalable, conversion-focused websites and runs profitable Meta, Google & YouTube ads, plus AI automation that drives real revenue.',
   )
-  useScrollReveal()
-  const typed = useTypewriter(TYPEWRITER_WORDS)
 
   return (
     <>
       {/* ===== HERO ===== */}
-      <section
-        id="home"
-        className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 px-6 overflow-hidden"
-      >
-        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-yellow-600/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-gray-600/5 rounded-full blur-3xl"></div>
+      <section id="home" className="relative overflow-hidden pb-16 pt-32 sm:pt-40 lg:pb-24 lg:pt-44">
+        <div className="bg-grid pointer-events-none absolute inset-x-0 top-0 h-[720px]" aria-hidden="true" />
+        <div
+          className="pointer-events-none absolute -right-40 top-8 size-[560px] rounded-full bg-accent/10 blur-[140px]"
+          aria-hidden="true"
+        />
 
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8 lg:gap-12 items-center relative z-10">
-          <div className="space-y-6 lg:space-y-8">
-            <div className="inline-flex items-center space-x-2 bg-gray-900 border border-gray-700 rounded-full px-4 py-2">
-              <span className="w-2 h-2 bg-yellow-400 rounded-full animate-pulse"></span>
-              <span className="text-xs lg:text-sm font-medium text-gray-300">
-                Available for new projects
+        <div className="wrap relative grid items-center gap-16 lg:grid-cols-[1.2fr_0.8fr] lg:gap-8">
+          <div>
+            <div
+              data-reveal
+              className="inline-flex items-center gap-2.5 rounded-full border border-line-2 bg-white/[0.03] py-1.5 pl-3 pr-4 text-sm text-fg-2"
+            >
+              <span className="relative flex size-2">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent/60" />
+                <span className="relative inline-flex size-2 rounded-full bg-accent" />
               </span>
+              Available for new projects
             </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white leading-tight">
-              I Build Scalable Websites &amp; <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-yellow-400">
-                Run Profitable Ads.
-              </span>
+            <h1
+              data-reveal
+              style={{ '--d': '80ms' }}
+              className="mt-7 font-display text-[clamp(2.6rem,6vw,5.25rem)] font-semibold leading-[0.98] tracking-tight text-fg"
+            >
+              I build scalable websites &amp; run{' '}
+              <span className="serif-accent text-[1.1em]">profitable ads.</span>
             </h1>
 
-            <p className="text-base sm:text-lg md:text-xl text-gray-400 max-w-lg leading-relaxed">
-              Stop hiring two different agencies. I bridge the gap between
-              high-end design and performance marketing to drive real revenue.
+            <p
+              data-reveal
+              style={{ '--d': '160ms' }}
+              className="mt-7 max-w-xl text-lg leading-relaxed text-fg-2 sm:text-xl"
+            >
+              Stop hiring two different agencies. I bridge the gap between high-end design and
+              performance marketing to drive real revenue.
             </p>
 
-            <div className="flex flex-row gap-3 sm:gap-4">
-              <Link
-                to="/projects"
-                className="px-4 sm:px-6 py-2 sm:py-3 bg-yellow-400 hover:bg-yellow-300 text-black font-bold rounded-lg transition-all flex items-center justify-center gap-2 group text-xs sm:text-sm"
-              >
-                View My Work
-                <ArrowUpRight className="w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+            <div data-reveal style={{ '--d': '230ms' }} className="mt-8 flex items-baseline gap-3 text-sm">
+              <RoleTicker />
+            </div>
+
+            <div data-reveal style={{ '--d': '300ms' }} className="mt-10 flex flex-wrap gap-3">
+              <Link to="/projects" className="btn btn-primary">
+                View my work
+                <ArrowUpRight className="size-4" />
               </Link>
-              <a
-                href="#services"
-                className="px-4 sm:px-6 py-2 sm:py-3 bg-gray-900 border border-gray-700 hover:border-gray-500 text-white font-medium rounded-lg transition-all flex items-center justify-center text-xs sm:text-sm"
-              >
-                Explore Services
+              <a href="#services" className="btn btn-ghost">
+                Explore services
               </a>
             </div>
+
+            <ul data-reveal style={{ '--d': '360ms' }} className="mt-10 flex flex-wrap gap-2.5">
+              {HERO_BADGES.map(({ icon: Icon, label }) => (
+                <li key={label} className="chip py-1.5">
+                  <Icon className="size-3.5 text-accent" />
+                  {label}
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* Hero visual */}
-          <div className="relative mt-12 lg:mt-0">
-            <div className="absolute inset-0 bg-gradient-to-r from-yellow-500 to-yellow-400 rounded-full blur-3xl opacity-10 transform translate-x-6 translate-y-6"></div>
+          {/* Portrait */}
+          <div
+            data-reveal
+            style={{ '--d': '150ms' }}
+            className="relative mx-auto w-full max-w-sm sm:max-w-md lg:max-w-none lg:justify-self-end"
+          >
+            <div className="absolute -inset-6 rounded-[2.5rem] bg-accent/15 blur-3xl" aria-hidden="true" />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-line-2 bg-ink-3">
+              <img
+                src={asset('/hero-portrait.webp')}
+                width="706"
+                height="882"
+                fetchPriority="high"
+                alt="Portrait of Parveen Kumar, web developer and Meta Ads manager"
+                className="size-full object-cover"
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-ink/80 via-transparent to-transparent" />
 
-            <div className="relative z-10 flex justify-center">
-              <div className="relative w-full max-w-xs sm:max-w-sm md:max-w-md">
-                <img
-                  src={asset('/main-image.png')}
-                  alt="Parveen Kumar - Web Developer & Meta Ads Manager"
-                  className="w-full h-auto object-cover drop-shadow-2xl hover:scale-105 transition-transform duration-500 rounded-lg sm:rounded-2xl"
-                />
-
-                {/* Flowing light box */}
-                <div className="relative h-24 sm:h-32 md:h-40 overflow-hidden rounded-lg sm:rounded-xl bg-black border-2 border-cyan-600/30">
-                  <div className="absolute inset-0 bg-gradient-to-b from-cyan-600/30 via-blue-600/20 to-black"></div>
-                  <div className="absolute top-0 left-0 w-32 h-32 sm:w-40 sm:h-40 bg-cyan-400/40 rounded-full blur-3xl" style={{ animation: 'flowStream1 3s ease-in-out infinite' }}></div>
-                  <div className="absolute top-4 right-0 w-32 h-24 sm:w-48 sm:h-32 bg-blue-400/30 rounded-full blur-3xl" style={{ animation: 'flowStream2 4s ease-in-out infinite 0.5s' }}></div>
-                  <div className="absolute -bottom-4 left-1/3 w-24 h-24 sm:w-36 sm:h-36 bg-cyan-500/25 rounded-full blur-3xl" style={{ animation: 'flowStream3 3.5s ease-in-out infinite 1s' }}></div>
-
-                  <div className="relative z-10 h-full flex flex-col items-center justify-center px-3 sm:px-4 text-center">
-                    <p className="text-lg sm:text-2xl md:text-3xl font-bold text-white mb-2">Mr. Parveen Kumar</p>
-                    <Link
-                      to="/about"
-                      className="inline-block bg-yellow-400 hover:bg-yellow-500 text-black font-semibold px-4 py-1.5 rounded-full transition-all duration-300 transform hover:scale-105 text-xs sm:text-sm"
-                    >
-                      Know more
-                    </Link>
-                  </div>
-                </div>
-
-                {/* Floating stat cards */}
-                <div className="absolute -top-4 sm:-top-6 -left-8 sm:-left-12 bg-gray-900 border border-gray-700 p-3 sm:p-4 rounded-lg sm:rounded-xl shadow-2xl floating-card z-20">
-                  <div className="flex items-center gap-2 sm:gap-3">
-                    <div className="p-1.5 sm:p-2 bg-yellow-400/20 rounded-lg">
-                      <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-400" />
-                    </div>
-                    <div>
-                      <p className="text-xs text-gray-400 uppercase font-bold">Ad ROAS</p>
-                      <p className="text-lg sm:text-xl font-bold text-white">5.2x</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="absolute -top-4 sm:-top-6 -right-8 sm:-right-12 bg-gray-900 border border-gray-700 p-3 sm:p-4 rounded-lg sm:rounded-xl shadow-2xl floating-card-delay z-20">
-                  <div className="flex items-center gap-2 sm:gap-3">
-                    <div className="p-1.5 sm:p-2 bg-gray-700/50 rounded-lg">
-                      <LayoutGrid className="w-4 h-4 sm:w-5 sm:h-5 text-gray-300" />
-                    </div>
-                    <div>
-                      <p className="text-xs text-gray-400 uppercase font-bold">Conversion</p>
-                      <p className="text-lg sm:text-xl font-bold text-white">+125%</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="absolute top-[60%] -translate-y-1/2 -left-8 sm:-left-12 bg-gray-900 border border-gray-700 p-3 sm:p-4 rounded-lg sm:rounded-xl shadow-2xl floating-card z-20">
-                  <div className="flex items-center gap-2 sm:gap-3">
-                    <div className="p-1.5 sm:p-2 bg-blue-600/30 rounded-lg">
-                      <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 text-blue-400" />
-                    </div>
-                    <div>
-                      <p className="text-xs text-gray-400 uppercase font-bold">Verified</p>
-                      <p className="text-sm sm:text-base font-bold text-white">Meta Certified</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="absolute top-[60%] -translate-y-1/2 -right-8 sm:-right-12 bg-gray-900 border border-gray-700 p-3 sm:p-4 rounded-lg sm:rounded-xl shadow-2xl floating-card-delay z-20">
-                  <div className="flex items-center gap-2 sm:gap-3">
-                    <div className="p-1.5 sm:p-2 bg-green-600/30 rounded-lg">
-                      <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5 text-green-400" />
-                    </div>
-                    <div>
-                      <p className="text-xs text-gray-400 uppercase font-bold">Expert</p>
-                      <p className="text-sm sm:text-base font-bold text-white">Shopify Expert</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== TYPEWRITER ===== */}
-      <section id="typewriter" className="py-16 px-6 bg-black border-t border-b border-gray-700">
-        <div className="max-w-6xl mx-auto text-center">
-          <div className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-relaxed">
-            <span>I am a </span>
-            <span className="text-yellow-400 typewriter-text">{typed}</span>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== SERVICES ===== */}
-      <section id="services" className="py-24 bg-gray-900/50">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">Build. Scale. Automate.</h2>
-            <p className="text-gray-400 max-w-2xl mx-auto text-lg">
-              I build high-performing websites, scale profitable ads, and automate workflows with AI.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {SERVICES.map((s) => (
-              <div
-                key={s.title}
-                className="scroll-animate bg-gradient-to-br from-black via-black to-gray-900/30 border border-gray-700 p-8 rounded-2xl hover:border-yellow-400 transition-all group hover:-translate-y-2 hover:shadow-2xl hover:shadow-yellow-400/10 relative overflow-hidden flex flex-col"
+              <Link
+                to="/about"
+                className="group absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-ink/60 p-4 backdrop-blur-xl transition-colors hover:border-accent/40"
               >
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-yellow-400 via-yellow-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                <div className="mb-8">
-                  <div className="inline-block px-3 py-1 bg-yellow-400/10 border border-yellow-400/20 rounded-full mb-4">
-                    <p className="text-xs font-semibold text-yellow-400 tracking-wider">{s.tag}</p>
-                  </div>
-                  <h3 className="text-2xl md:text-3xl font-bold text-white mb-3 leading-tight">{s.title}</h3>
-                  <p className="text-gray-400 leading-relaxed mb-6">{s.desc}</p>
-                </div>
+                <span className="min-w-0">
+                  <span className="block truncate text-[0.7rem] font-medium uppercase tracking-[0.14em] text-fg-3">
+                    Web Developer &amp; Meta Ads Manager
+                  </span>
+                  <span className="mt-0.5 block font-display text-lg font-semibold text-fg">
+                    Mr. Parveen Kumar
+                  </span>
+                </span>
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-ink transition-transform duration-300 group-hover:rotate-45">
+                  <ArrowUpRight className="size-5" />
+                  <span className="sr-only">Know more about me</span>
+                </span>
+              </Link>
+            </div>
 
-                <div className="mb-8">
-                  <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold mb-3">{s.listLabel}</p>
-                  <div className="flex gap-2 flex-wrap">
-                    {s.items.map((it) => (
-                      <span key={it} className="inline-block px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-lg text-xs text-gray-300">{it}</span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-auto">
-                  <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold mb-3">{s.poweredLabel}</p>
-                  <div className="flex gap-3">
-                    {s.logos.map((logo) => (
-                      <div key={logo.label} className="icon-container">
-                        <img src={asset(logo.src)} alt={logo.label} title={logo.label} loading="lazy" />
-                      </div>
-                    ))}
-                  </div>
-                </div>
+            {HERO_METRICS.map(({ icon: Icon, value, label }, i) => (
+              <div
+                key={label}
+                className={`absolute flex items-center gap-3 rounded-2xl border border-line-2 bg-ink/80 py-3 pl-3 pr-5 shadow-2xl backdrop-blur-xl ${
+                  i === 0
+                    ? 'float-y -left-3 top-10 sm:-left-10'
+                    : 'float-y-slow -right-3 top-[44%] sm:-right-8'
+                }`}
+              >
+                <span className="grid size-10 place-items-center rounded-xl bg-accent/15 text-accent">
+                  <Icon className="size-5" />
+                </span>
+                <span>
+                  <span className="block font-display text-xl font-semibold leading-none text-fg">{value}</span>
+                  <span className="mt-1 block text-[0.7rem] font-medium uppercase tracking-wider text-fg-3">
+                    {label}
+                  </span>
+                </span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ===== STATS BAR ===== */}
-      <div className="border-y border-gray-700 bg-black">
-        <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-          {STATS_BAR.map((s) => (
-            <div key={s.label}>
-              <div className="text-4xl font-bold text-white mb-2">{s.value}</div>
-              <div className="text-gray-400 text-sm uppercase">{s.label}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* ===== PORTFOLIO ===== */}
-      <section id="work" className="py-24 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6">
-            <div>
-              <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">What I've Built &amp; Scaled</h2>
-              <p className="text-gray-400">A showcase of selected projects across development, marketing, and AI automation.</p>
-            </div>
-            <Link
-              to="/projects"
-              className="whitespace-nowrap px-6 py-3 bg-yellow-400 text-black font-bold rounded-lg hover:bg-yellow-300 transition-all hover:shadow-lg hover:shadow-yellow-400/50 transform hover:scale-105"
-            >
-              Know More
-            </Link>
-          </div>
-
-          <div
-            dir="rtl"
-            className="no-scrollbar flex gap-6 overflow-x-auto snap-x snap-mandatory pb-2 -mx-6 px-6 scroll-px-6"
-          >
-            {FEATURED_PROJECTS.map((p) => (
-              <a
-                key={p.title}
-                href={p.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                dir="ltr"
-                className="project-box snap-start shrink-0 w-[85%] sm:w-[360px] flex flex-col bg-black border border-gray-700 rounded-2xl overflow-hidden hover:border-gray-500 transition-all hover:shadow-lg hover:shadow-gray-700/20 group"
+      {/* ===== TOOLS MARQUEE ===== */}
+      <section aria-label="Tools and platforms I work with" className="border-y border-line bg-ink-2/60 py-8">
+        <p className="wrap mb-6 text-center text-xs font-medium uppercase tracking-[0.2em] text-fg-3">
+          Tools &amp; platforms I work with
+        </p>
+        <div className="marquee">
+          <div className="marquee-track">
+            {[...TOOLS, ...TOOLS].map((t, i) => (
+              <div
+                key={`${t.label}-${i}`}
+                aria-hidden={i >= TOOLS.length ? 'true' : undefined}
+                className="marquee-item flex items-center gap-3"
               >
-                <div className="p-8 flex flex-col flex-1">
-                  <div className="flex items-center gap-2 mb-4 text-xs text-gray-400">
-                    <span>🔒</span>
-                    <span className="truncate">{p.domain}</span>
-                  </div>
-                  <h3 className="text-2xl font-bold text-white mb-4">{p.title}</h3>
-                  <p className="text-gray-400 mb-6 flex-1">{p.desc}</p>
-                  <div className="flex gap-3 flex-wrap mb-6">
-                    {p.tags.map((t) => (
-                      <span key={t.label} className={`px-3 py-1 border rounded-lg text-sm ${TAG_COLORS[t.color]}`}>{t.label}</span>
-                    ))}
-                  </div>
-                  <div className="flex gap-3">
-                    <span className="inline-block px-6 py-2 bg-yellow-400 text-black font-bold rounded-lg group-hover:bg-yellow-300 transition-all">
-                      Visit Live →
-                    </span>
-                  </div>
+                <img
+                  src={asset(t.src)}
+                  alt=""
+                  width="36"
+                  height="36"
+                  className="size-9 rounded-lg bg-white object-cover ring-1 ring-white/10"
+                />
+                <span className="font-display text-lg font-medium text-fg-2">{t.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== STATS ===== */}
+      <section aria-label="Results at a glance" className="wrap py-16 lg:py-24">
+        <StatsGrid items={STATS_BAR} />
+      </section>
+
+      {/* ===== SERVICES ===== */}
+      <section id="services" className="pb-20 lg:pb-28">
+        <div className="wrap">
+          <SectionHead
+            eyebrow="Services"
+            title={
+              <>
+                Build. Scale. <span className="serif-accent text-[1.08em]">Automate.</span>
+              </>
+            }
+          >
+            I build high-performing websites, scale profitable ads, and automate workflows with AI.
+          </SectionHead>
+
+          <ol className="border-t border-line">
+            {SERVICES.map((s, i) => (
+              <li
+                key={s.title}
+                data-reveal
+                style={{ '--d': `${i * 80}ms` }}
+                className="group spotlight grid gap-7 border-b border-line py-10 lg:grid-cols-[3.5rem_minmax(0,1.2fr)_minmax(0,1fr)_12rem] lg:gap-10 lg:py-14"
+              >
+                <span className="font-display text-sm tabular-nums text-fg-3">0{i + 1}</span>
+
+                <div>
+                  <span className="eyebrow">{s.tag}</span>
+                  <h3 className="mt-4 font-display text-3xl font-semibold leading-tight tracking-tight text-fg transition-colors duration-300 group-hover:text-accent sm:text-4xl">
+                    {s.title}
+                  </h3>
+                  <p className="mt-4 max-w-xl leading-relaxed text-fg-2">{s.desc}</p>
                 </div>
-              </a>
+
+                <div>
+                  <p className="text-xs font-medium uppercase tracking-[0.16em] text-fg-3">{s.listLabel}</p>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {s.items.map((it) => (
+                      <li key={it} className="chip">
+                        {it}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <p className="text-xs font-medium uppercase tracking-[0.16em] text-fg-3">{s.poweredLabel}</p>
+                  <ul className="mt-3 flex gap-2">
+                    {s.logos.map((logo) => (
+                      <li key={logo.label}>
+                        <img
+                          src={asset(logo.src)}
+                          alt={logo.label}
+                          title={logo.label}
+                          loading="lazy"
+                          className="size-10 rounded-xl bg-white object-cover ring-1 ring-white/10 transition-transform duration-300 group-hover:-translate-y-1"
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ===== SELECTED WORK ===== */}
+      <section id="work" className="border-t border-line bg-ink-2/60 py-20 lg:py-28">
+        <div className="wrap">
+          <SectionHead
+            eyebrow="Selected work"
+            title={
+              <>
+                What I've built &amp; <span className="serif-accent text-[1.08em]">scaled.</span>
+              </>
+            }
+          >
+            <p>A showcase of selected projects across development, marketing, and AI automation.</p>
+            <Link to="/projects" className="btn btn-ghost mt-6">
+              All projects &amp; experience
+              <ArrowUpRight className="size-4" />
+            </Link>
+          </SectionHead>
+
+          <div className="space-y-24 lg:space-y-32">
+            {FEATURED_PROJECTS.map((p, i) => (
+              <ProjectCase key={p.title} p={p} index={i} />
             ))}
           </div>
         </div>

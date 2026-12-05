@@ -1,104 +1,162 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { EMAIL } from '../data/contact.js'
 
 const LINKS = [
-  { to: '/', label: 'Home', emoji: '🏠' },
-  { to: '/about', label: 'About', emoji: '👤' },
-  { to: '/projects', label: 'Work', emoji: '💼' },
+  { to: '/', label: 'Home' },
+  { to: '/about', label: 'About' },
+  { to: '/projects', label: 'Work' },
 ]
 
 export default function Navbar({ onOpenContact }) {
-  const [mobileOpen, setMobileOpen] = useState(false)
-  const navRef = useRef(null)
+  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const progressRef = useRef(null)
+  const { pathname } = useLocation()
 
+  // Close the mobile menu on navigation.
+  useEffect(() => setOpen(false), [pathname])
+
+  // Scrolled state + reading-progress hairline (rAF-throttled).
   useEffect(() => {
-    const onScroll = () => {
-      if (navRef.current) {
-        navRef.current.classList.toggle('scrolled', window.scrollY > 50)
-      }
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const y = window.scrollY
+      setScrolled(y > 24)
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      progressRef.current?.style.setProperty('--p', max > 0 ? Math.min(1, y / max) : 0)
     }
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      cancelAnimationFrame(raf)
+    }
+  }, [pathname])
+
+  // Mobile menu: lock scroll + Esc to close.
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [open])
+
+  const desktopLink = ({ isActive }) =>
+    `rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+      isActive ? 'bg-white/10 text-fg' : 'text-fg-2 hover:text-fg'
+    }`
 
   return (
-    <header>
-      <nav
-        id="navbar"
-        ref={navRef}
-        className="fixed w-full top-0 z-50 backdrop-blur-md"
-      >
-        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-          {/* Logo */}
-          <Link to="/" className="flex flex-col" onClick={() => setMobileOpen(false)}>
-            <div className="text-xl sm:text-2xl font-bold tracking-tight">
-              <span className="text-white">Mr. Parveen Kumar</span>
-            </div>
-            <span className="text-xs text-gray-500">Web Developer &amp; Meta Ads Manager</span>
+    <>
+      <div ref={progressRef} className="scroll-progress" aria-hidden="true" />
+
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:px-5 sm:pt-4">
+        <nav
+          aria-label="Primary"
+          className={`pointer-events-auto flex w-full max-w-3xl items-center justify-between gap-2 rounded-full border p-1.5 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 ${
+            scrolled || open
+              ? 'border-line-2 bg-ink/80 shadow-[0_10px_40px_rgb(0_0_0/0.55)]'
+              : 'border-line bg-ink/40'
+          }`}
+        >
+          <Link to="/" aria-label="Parveen Kumar — home" className="flex items-center gap-2.5 rounded-full pr-3">
+            <span className="grid size-10 place-items-center rounded-full bg-accent font-display text-sm font-bold tracking-tight text-ink">
+              PK
+            </span>
+            <span className="hidden text-sm font-semibold tracking-tight text-fg min-[370px]:block">Parveen Kumar</span>
           </Link>
 
-          {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-8">
+          <ul className="hidden items-center gap-1 md:flex">
             {LINKS.map((l) => (
-              <Link
-                key={l.to}
-                to={l.to}
-                className="text-sm font-medium text-gray-300 hover:text-yellow-400 transition-colors"
-              >
-                {l.label}
-              </Link>
+              <li key={l.to}>
+                <NavLink to={l.to} end={l.to === '/'} className={desktopLink}>
+                  {l.label}
+                </NavLink>
+              </li>
             ))}
+          </ul>
+
+          <div className="flex items-center gap-1.5">
+            {/* Always-visible primary action; steps aside while the full-screen menu (which has its own) is open. */}
             <button
               onClick={onOpenContact}
-              className="px-6 py-2.5 bg-yellow-400 hover:bg-yellow-300 text-black font-bold rounded-full transition-all hover:scale-105"
+              className={`btn btn-primary btn-sm ${open ? 'max-md:invisible' : ''}`}
             >
-              Let's Connect
+              Let's talk
+              <ArrowUpRight className="size-4" />
+            </button>
+            <button
+              type="button"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen((o) => !o)}
+              className="grid size-10 place-items-center rounded-full border border-line-2 text-fg md:hidden"
+            >
+              {open ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
           </div>
+        </nav>
+      </header>
 
-          {/* Mobile button */}
-          <button
-            aria-label="Toggle menu"
-            onClick={() => setMobileOpen((o) => !o)}
-            className="md:hidden flex flex-col gap-1.5 w-6 h-6 justify-center"
-          >
-            <span className={`block w-full h-0.5 bg-white rounded transition-all duration-300 ${mobileOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
-            <span className={`block w-full h-0.5 bg-white rounded transition-all duration-300 ${mobileOpen ? 'opacity-0' : ''}`}></span>
-            <span className={`block w-full h-0.5 bg-white rounded transition-all duration-300 ${mobileOpen ? '-rotate-45 -translate-y-2' : ''}`}></span>
-          </button>
-        </div>
-      </nav>
-
-      {/* Mobile menu */}
+      {/* Mobile menu — full-screen overlay */}
       <div
-        className={`fixed top-20 right-4 bg-gray-800 rounded-2xl shadow-2xl z-[100] w-64 border border-gray-700 transition-all duration-300 ${
-          mobileOpen ? 'translate-x-0 opacity-100' : 'translate-x-[calc(100%+2rem)] opacity-0 pointer-events-none'
+        id="mobile-menu"
+        inert={!open}
+        className={`fixed inset-0 z-40 flex flex-col bg-ink/95 px-6 pb-10 pt-28 backdrop-blur-2xl transition-opacity duration-300 md:hidden ${
+          open ? 'visible opacity-100' : 'invisible opacity-0'
         }`}
       >
-        <div className="p-6 flex flex-col gap-4">
+        <ul className="flex flex-1 flex-col justify-center gap-2">
           {LINKS.map((l, i) => (
-            <div key={l.to}>
-              <Link
+            <li
+              key={l.to}
+              style={{ transitionDelay: open ? `${80 + i * 60}ms` : '0ms' }}
+              className={`transition-all duration-500 ${open ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}
+            >
+              <NavLink
                 to={l.to}
-                onClick={() => setMobileOpen(false)}
-                className="text-base font-medium text-white hover:text-yellow-400 transition-colors flex items-center gap-3"
+                end={l.to === '/'}
+                className={({ isActive }) =>
+                  `flex items-baseline gap-4 border-b border-line py-4 font-display text-5xl font-semibold tracking-tight ${
+                    isActive ? 'text-accent' : 'text-fg'
+                  }`
+                }
               >
-                <span>{l.emoji}</span> {l.label}
-              </Link>
-              <div className="border-t border-gray-700 mt-4"></div>
-            </div>
+                <span className="text-sm font-medium tabular-nums text-fg-3">0{i + 1}</span>
+                {l.label}
+              </NavLink>
+            </li>
           ))}
+        </ul>
+        <div className="space-y-4">
           <button
             onClick={() => {
-              setMobileOpen(false)
+              setOpen(false)
               onOpenContact()
             }}
-            className="text-base font-medium text-yellow-400 hover:text-yellow-300 transition-colors flex items-center gap-3 text-left"
+            className="btn btn-primary w-full py-4"
           >
-            <span>💬</span> Let's Connect
+            Let's talk
+            <ArrowUpRight className="size-4" />
           </button>
+          <a href={`mailto:${EMAIL}`} className="block text-center text-sm text-fg-3">
+            {EMAIL}
+          </a>
         </div>
       </div>
-    </header>
+    </>
   )
 }

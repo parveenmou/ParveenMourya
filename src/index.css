@@ -1,258 +1,364 @@
 @import 'tailwindcss';
 
-/* ============================================
-   PORTFOLIO — GLOBAL STYLES (ported from styles.css)
-   ============================================ */
+/* ============================================================
+   DESIGN SYSTEM — "Editorial Dark"
+   One accent (brand yellow) on near-black neutrals.
+   Display: Bricolage Grotesque · Body: Inter · Accent: Instrument Serif
+   (fonts are self-hosted via @fontsource, imported in main.jsx)
+   ============================================================ */
 
-html {
-  scroll-behavior: smooth;
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+
+  /* Surfaces (darkest → lightest) */
+  --color-ink: #09090b;
+  --color-ink-2: #0f0f12;
+  --color-ink-3: #151518;
+  --color-ink-4: #1c1c21;
+
+  /* Text */
+  --color-fg: #f5f5f4;
+  --color-fg-2: #b4b4bb;
+  --color-fg-3: #8a8a94;
+
+  /* Brand accent */
+  --color-accent: #facc15;
+  --color-accent-2: #fde047;
+
+  /* Hairlines */
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-2: rgb(255 255 255 / 0.16);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background-color: #000;
-  color: #d1d5db;
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-ink);
+    color: var(--color-fg-2);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+  button {
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+  }
+  ::selection {
+    background-color: var(--color-accent);
+    color: #09090b;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  /* In-page anchors clear the floating nav */
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
 }
 
-a {
-  text-decoration: none;
-}
-
-button {
-  cursor: pointer;
-}
-
-/* ========== SCROLLBAR ========== */
+/* ---------- Scrollbar ---------- */
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #000;
+  background: var(--color-ink);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgb(250, 204, 21);
-  border-radius: 5px;
+  background: #2a2a31;
+  border-radius: 999px;
+  border: 2px solid var(--color-ink);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgb(253, 224, 71);
+  background: var(--color-accent);
 }
 
-/* ========== SELECTION & FOCUS ========== */
-::selection {
-  background-color: rgb(250, 204, 21);
-  color: #000;
-}
-::-moz-selection {
-  background-color: rgb(250, 204, 21);
-  color: #000;
-}
-:focus-visible {
-  outline: 2px solid rgb(250, 204, 21);
-  outline-offset: 2px;
+/* Component classes live in the components layer so Tailwind utilities
+   (hidden, py-*, etc.) can still override them. */
+@layer components {
+  /* ---------- Layout helpers ---------- */
+  .wrap {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2rem);
+  }
+
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    background: var(--color-accent);
+    color: #09090b;
+    font-weight: 600;
+    padding: 0.6rem 1rem;
+    border-radius: 999px;
+    transition: top 0.2s;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  /* ---------- Type helpers ---------- */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+  .eyebrow::before {
+    content: '';
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
+  }
+
+  /* Serif-italic emphasis used inside display headings */
+  .serif-accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--color-accent);
+  }
+
+  /* ---------- Buttons & chips ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0.85rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition: transform 0.25s var(--ease-out-expo), background-color 0.25s, border-color 0.25s,
+      box-shadow 0.25s, color 0.25s;
+  }
+  .btn-sm {
+    padding: 0.65rem 1.1rem;
+    font-size: 0.8125rem;
+  }
+  .btn-primary {
+    background: var(--color-accent);
+    color: #09090b;
+  }
+  .btn-primary:hover {
+    background: var(--color-accent-2);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px -8px rgb(250 204 21 / 0.5);
+  }
+  .btn-ghost {
+    border: 1px solid var(--color-line-2);
+    color: var(--color-fg);
+    background: rgb(255 255 255 / 0.02);
+  }
+  .btn-ghost:hover {
+    border-color: rgb(255 255 255 / 0.35);
+    background: rgb(255 255 255 / 0.06);
+    transform: translateY(-2px);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 1px solid var(--color-line);
+    background: rgb(255 255 255 / 0.03);
+    color: var(--color-fg-2);
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.75rem;
+    line-height: 1.2;
+  }
+
 }
 
-a,
-button {
-  transition: all 0.3s ease;
+/* ---------- Decorative backgrounds ---------- */
+.bg-grid {
+  background-image: linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 20%, transparent 75%);
 }
 
-/* ========== MOBILE FONT SIZE REDUCTION (10%) ========== */
-@media (max-width: 768px) {
-  html {
-    font-size: 90%;
+@layer components {
+  /* ---------- Spotlight hover (cursor-following glow) ---------- */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
   }
-}
-
-/* ========== KEYFRAMES ========== */
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
-}
-@keyframes float-delay {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-15px);
-  }
-}
-@keyframes pulse-soft {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
-}
-@keyframes flowStream1 {
-  0%,
-  100% {
-    transform: translateX(-50px) translateY(0);
-    opacity: 0.4;
-  }
-  50% {
-    transform: translateX(20px) translateY(-10px);
-    opacity: 0.8;
-  }
-}
-@keyframes flowStream2 {
-  0%,
-  100% {
-    transform: translateX(50px) translateY(10px);
-    opacity: 0.3;
-  }
-  50% {
-    transform: translateX(-20px) translateY(0);
-    opacity: 0.7;
-  }
-}
-@keyframes flowStream3 {
-  0%,
-  100% {
-    transform: translateY(20px) scaleX(1);
-    opacity: 0.3;
-  }
-  50% {
-    transform: translateY(-10px) scaleX(1.1);
-    opacity: 0.6;
-  }
-}
-@keyframes slideInUp {
-  from {
+  .spotlight::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
     opacity: 0;
-    transform: translateY(30px);
+    transition: opacity 0.35s;
+    background: radial-gradient(
+      520px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(250 204 21 / 0.09),
+      transparent 65%
+    );
   }
-  to {
+  .spotlight:hover::before {
     opacity: 1;
-    transform: translateY(0);
   }
-}
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-@keyframes borderDotMotion {
-  0% {
-    border-top-color: rgba(250, 204, 21, 1);
-    border-right-color: rgba(250, 204, 21, 0.3);
-    border-bottom-color: rgba(250, 204, 21, 0.3);
-    border-left-color: rgba(250, 204, 21, 0.3);
-  }
-  25% {
-    border-right-color: rgba(250, 204, 21, 1);
-  }
-  50% {
-    border-bottom-color: rgba(250, 204, 21, 1);
-  }
-  75% {
-    border-left-color: rgba(250, 204, 21, 1);
-  }
-  100% {
-    border-top-color: rgba(250, 204, 21, 1);
-  }
+
 }
 
-/* ========== FLOATING CARDS / BADGES ========== */
-.floating-card {
-  animation: float 3s ease-in-out infinite;
-}
-.floating-card-delay {
-  animation: float-delay 3s ease-in-out infinite;
-  animation-delay: 0.5s;
-}
-
-/* ========== ICON HOVER EFFECTS ========== */
-.icon-container {
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.icon-container:hover {
-  transform: translateY(-6px) scale(1.15);
-}
-.icon-container img {
-  transition: filter 0.3s ease, transform 0.3s ease;
-  width: 32px;
-  height: 32px;
-  object-fit: contain;
-}
-.icon-container:hover img {
-  filter: brightness(1.3) drop-shadow(0 0 8px rgba(250, 204, 21, 0.6));
-}
-
-/* ========== SCROLL REVEAL ========== */
-.scroll-animate {
+/* ---------- Scroll reveal ---------- */
+/* `backwards` fill (not `both`) so hover transforms still work after reveal. */
+[data-reveal] {
   opacity: 0;
-  transition: opacity 0.3s ease;
 }
-.scroll-animate.visible {
-  animation: slideInUp 0.6s ease-out forwards;
+[data-reveal].is-in {
+  opacity: 1;
+  animation: reveal 0.9s var(--ease-out-expo) var(--d, 0ms) backwards;
 }
-
-/* ========== NAVBAR ========== */
-#navbar {
-  background: #111827;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-#navbar.scrolled {
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-}
-
-/* ========== TYPEWRITER ========== */
-.typewriter-text {
-  display: inline-block;
-  line-height: 1.2;
-  min-height: 80px;
-  font-size: inherit;
-}
-.typewriter-text::after {
-  content: '|';
-  margin-left: 2px;
-  animation: pulse-soft 1s step-end infinite;
-}
-
-/* ========== PROJECT BOXES ========== */
-.project-box {
-  position: relative;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-.project-box:hover {
-  transform: translateY(-4px);
-}
-
-/* ========== MOBILE ANIMATED CARD BORDER ========== */
-@media (max-width: 768px) {
-  .scroll-animate,
-  .scroll-animate.visible {
-    opacity: 1 !important;
-    border: 2px solid rgba(250, 204, 21, 0.8) !important;
-    animation: borderDotMotion 4s linear infinite !important;
-    box-shadow: 0 0 20px rgba(250, 204, 21, 0.3),
-      inset 0 0 10px rgba(250, 204, 21, 0.05) !important;
-    transform: none !important;
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
-/* ========== HIDE SCROLLBAR (horizontal card scrollers) ========== */
-.no-scrollbar {
-  -ms-overflow-style: none; /* IE & Edge */
-  scrollbar-width: none;    /* Firefox */
+/* ---------- Marquee ---------- */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
-.no-scrollbar::-webkit-scrollbar {
-  display: none;            /* Chrome, Safari, Opera */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-item {
+  margin-right: 3.5rem;
+  flex-shrink: 0;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Typewriter caret ---------- */
+.caret::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 0.95em;
+  margin-left: 3px;
+  vertical-align: -0.12em;
+  background: var(--color-accent);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Scroll progress hairline ---------- */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 60;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p, 0));
+  background: var(--color-accent);
+  pointer-events: none;
+}
+
+/* ---------- Misc motion ---------- */
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.float-y {
+  animation: float-y 5s ease-in-out infinite;
+}
+.float-y-slow {
+  animation: float-y 6.5s ease-in-out -2s infinite;
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.modal-in {
+  animation: modal-in 0.35s var(--ease-out-expo);
+}
+
+/* ---------- Respect reduced-motion preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-reveal] {
+    opacity: 1;
+  }
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 }

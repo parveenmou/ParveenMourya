@@ -3,20 +3,28 @@ import { Outlet, useLocation } from 'react-router-dom'
 import Navbar from './Navbar.jsx'
 import Footer from './Footer.jsx'
 import ContactModal from './ContactModal.jsx'
+import useScrollReveal from '../hooks/useScrollReveal.js'
+import useSpotlight from '../hooks/useSpotlight.js'
 
 export default function Layout() {
   const [contactOpen, setContactOpen] = useState(false)
   const { pathname } = useLocation()
 
-  // Scroll to top on every route change.
+  // Jump (not smooth-scroll) to the top on every route change.
   useEffect(() => {
-    window.scrollTo(0, 0)
+    window.scrollTo({ top: 0, behavior: 'instant' })
   }, [pathname])
 
+  useScrollReveal(pathname)
+  useSpotlight()
+
   return (
-    <div className="bg-black text-gray-300 min-h-screen selection:bg-yellow-400 selection:text-black">
+    <div className="min-h-screen bg-ink text-fg-2">
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <Navbar onOpenContact={() => setContactOpen(true)} />
-      <main>
+      <main id="main">
         <Outlet />
       </main>
       <Footer />

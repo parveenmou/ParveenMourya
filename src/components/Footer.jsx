@@ -1,72 +1,99 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronUp } from 'lucide-react'
+import { ArrowUp, Check, Copy } from 'lucide-react'
 import ContactButtons from './ContactButtons.jsx'
+import { EMAIL } from '../data/contact.js'
+
+const LINKS = [
+  { to: '/', label: 'Home' },
+  { to: '/about', label: 'About' },
+  { to: '/projects', label: 'Work' },
+]
+
+function CopyEmail() {
+  const [copied, setCopied] = useState(false)
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      /* clipboard blocked — the mailto link above still works */
+    }
+  }
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      className="btn btn-ghost btn-sm"
+      aria-label={copied ? 'Email copied' : 'Copy email address'}
+    >
+      {copied ? <Check className="size-4 text-accent" /> : <Copy className="size-4" />}
+      {copied ? 'Copied' : 'Copy'}
+    </button>
+  )
+}
 
 export default function Footer() {
   return (
-    <footer className="bg-gradient-to-b from-gray-900 to-black text-white py-20 px-6 border-t border-gray-700/50">
-      <div className="max-w-7xl mx-auto">
-        {/* Let's Connect */}
-        <div className="text-center mb-12">
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 text-white">
-            Let's{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-yellow-500">
-              Connect
-            </span>
+    <footer className="relative overflow-hidden border-t border-line bg-ink-2">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[820px] -translate-x-1/2 rounded-full bg-accent/[0.07] blur-[120px]"
+      />
+
+      <div className="wrap relative py-20 lg:py-28">
+        <div data-reveal>
+          <span className="eyebrow">Let's talk</span>
+          <h2 className="mt-6 max-w-4xl font-display text-[clamp(2.4rem,6.5vw,5.5rem)] font-semibold leading-[1] tracking-tight text-fg">
+            Have a project in mind?{' '}
+            <span className="serif-accent text-[1.08em]">Let's make it sell.</span>
           </h2>
-          <p className="text-gray-300 text-lg mb-8 max-w-3xl mx-auto leading-relaxed">
-            Ready to start your project? Choose your preferred way to reach out.
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-fg-2">
+            Websites, ad campaigns or AI automation — tell me what you're building and I'll take it from there.
           </p>
-        </div>
 
-        <ContactButtons />
-
-        {/* Divider */}
-        <div className="relative mb-12 mt-12">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-gray-700"></div>
-          </div>
-          <div className="relative flex justify-center">
-            <span className="px-6 bg-black text-gray-500">
-              <ChevronUp className="w-6 h-6" />
-            </span>
+          <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a
+              href={`mailto:${EMAIL}`}
+              className="break-all font-display text-2xl font-medium text-fg underline decoration-accent decoration-2 underline-offset-[10px] transition-colors hover:text-accent sm:text-4xl"
+            >
+              {EMAIL}
+            </a>
+            <CopyEmail />
           </div>
         </div>
 
-        {/* Brand */}
-        <div className="text-center mb-12">
-          <div className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tighter leading-tight mb-4">
-            <span className="text-white">Mr. Parveen Kumar</span>
-          </div>
-          <p className="text-gray-400 text-lg font-medium italic max-w-2xl mx-auto">
-            Building digital experiences that drive real revenue
-          </p>
+        <div data-reveal className="mt-14" style={{ '--d': '100ms' }}>
+          <ContactButtons exclude={['email']} />
         </div>
+      </div>
 
-        {/* Quick links */}
-        <div className="mb-12">
-          <h4 className="text-center text-gray-400 text-sm font-bold mb-6 uppercase tracking-wider">
-            Quick Links
-          </h4>
-          <div className="flex justify-center items-center gap-6 text-gray-300 text-base flex-wrap">
-            <Link to="/" className="hover:text-yellow-400 transition-colors font-medium">Home</Link>
-            <span className="text-gray-600 text-sm">•</span>
-            <Link to="/about" className="hover:text-yellow-400 transition-colors font-medium">About</Link>
-            <span className="text-gray-600 text-sm">•</span>
-            <Link to="/projects" className="hover:text-yellow-400 transition-colors font-medium">Work</Link>
-            <span className="text-gray-600 text-sm">•</span>
-            <Link to="/projects" className="hover:text-yellow-400 transition-colors font-medium">Projects</Link>
+      <div className="border-t border-line">
+        <div className="wrap flex flex-col gap-6 py-8 text-sm sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="font-medium text-fg">Mr. Parveen Kumar</p>
+            <p className="mt-1 text-fg-3">
+              © {new Date().getFullYear()} · Designed &amp; built by Parveen Kumar
+            </p>
           </div>
-        </div>
 
-        {/* Copyright */}
-        <div className="text-center pt-8 border-t border-gray-700/50">
-          <p className="text-gray-500 text-sm">
-            © 2026 Mr. Parveen Kumar. All rights reserved.
-          </p>
-          <p className="text-gray-600 text-xs mt-2">
-            Designed &amp; Developed with <span className="text-red-400">❤️</span> by Parveen Kumar
-          </p>
+          <nav aria-label="Footer" className="flex items-center gap-6 text-fg-2">
+            {LINKS.map((l) => (
+              <Link key={l.to} to={l.to} className="transition-colors hover:text-accent">
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="btn btn-ghost btn-sm self-start sm:self-auto"
+          >
+            Back to top
+            <ArrowUp className="size-4" />
+          </button>
         </div>
       </div>
     </footer>

@@ -1,52 +1,64 @@
-import { MessageCircle, Phone, Mail, Linkedin, Instagram } from 'lucide-react'
+import { ArrowUpRight, Instagram, Linkedin, Mail, MessageCircle, Phone } from 'lucide-react'
 import {
-  WHATSAPP,
-  PHONE_TEL,
   EMAIL,
-  LINKEDIN,
   INSTAGRAM,
+  LINKEDIN,
+  PHONE_DISPLAY,
+  PHONE_TEL,
+  WHATSAPP,
 } from '../data/contact.js'
 
-const base =
-  'group relative overflow-hidden w-44 py-4 text-white font-semibold rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 transform text-center flex items-center justify-center gap-2'
+const CHANNELS = [
+  { key: 'email', label: 'Email', value: EMAIL, href: `mailto:${EMAIL}`, Icon: Mail, primary: true },
+  { key: 'whatsapp', label: 'WhatsApp', value: 'Chat instantly', href: WHATSAPP, Icon: MessageCircle, external: true },
+  { key: 'phone', label: 'Phone', value: PHONE_DISPLAY, href: `tel:${PHONE_TEL}`, Icon: Phone },
+  { key: 'linkedin', label: 'LinkedIn', value: "Let's connect", href: LINKEDIN, Icon: Linkedin, external: true },
+  { key: 'instagram', label: 'Instagram', value: '@mr.mourya_webntech', href: INSTAGRAM, Icon: Instagram, external: true },
+]
 
-export default function ContactButtons() {
+/**
+ * One consistent set of contact channels, used in the footer and the modal.
+ * `exclude` hides channels by key (the footer already shows the email prominently).
+ */
+export default function ContactButtons({ exclude = [] }) {
   return (
-    <>
-      <div className="flex flex-wrap justify-center gap-4 mb-6 max-w-4xl mx-auto">
-        <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={`${base} bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700`}>
-          <MessageCircle className="w-5 h-5" />
-          <span className="text-sm font-bold">WhatsApp</span>
-        </a>
-        <a href={`tel:${PHONE_TEL}`} className={`${base} bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700`}>
-          <Phone className="w-5 h-5" />
-          <span className="text-sm font-bold">Phone</span>
-        </a>
-        <a href={`mailto:${EMAIL}`} className={`${base} bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700`}>
-          <Mail className="w-5 h-5" />
-          <span className="text-sm font-bold">Email</span>
-        </a>
-      </div>
+    <div>
+      <ul className="grid gap-3 sm:grid-cols-2">
+        {CHANNELS.filter((c) => !exclude.includes(c.key)).map(({ key, label, value, href, Icon, primary, external }) => (
+          <li key={key} className={primary ? 'sm:col-span-2' : ''}>
+            <a
+              href={href}
+              {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              className={`group spotlight flex items-center gap-4 rounded-2xl border p-4 transition-colors sm:p-5 ${
+                primary
+                  ? 'border-accent/40 bg-accent/[0.06] hover:border-accent'
+                  : 'border-line bg-ink-3 hover:border-line-2'
+              }`}
+            >
+              <span
+                className={`grid size-12 shrink-0 place-items-center rounded-full ${
+                  primary ? 'bg-accent text-ink' : 'bg-white/[0.06] text-fg'
+                }`}
+              >
+                <Icon className="size-5" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs font-medium uppercase tracking-[0.14em] text-fg-3">{label}</span>
+                <span className="block break-words text-base font-medium text-fg">{value}</span>
+              </span>
+              <ArrowUpRight className="size-5 shrink-0 text-fg-3 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
+            </a>
+          </li>
+        ))}
+      </ul>
 
-      <div className="flex flex-wrap justify-center gap-4 mb-12 max-w-4xl mx-auto">
-        <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className={`${base} bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800`}>
-          <Linkedin className="w-5 h-5" />
-          <span className="text-sm font-bold">LinkedIn</span>
-        </a>
-        <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className={`${base} bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500 hover:from-pink-600 hover:via-red-600 hover:to-yellow-600`}>
-          <Instagram className="w-5 h-5" />
-          <span className="text-sm font-bold">Instagram</span>
-        </a>
-      </div>
-
-      <div className="text-center mb-4">
-        <div className="inline-flex items-center gap-2 bg-gray-800/50 border border-gray-700 rounded-full px-6 py-3 backdrop-blur-sm">
-          <div className="w-2 h-2 bg-yellow-400 rounded-full animate-pulse"></div>
-          <span className="text-gray-300 text-sm font-medium">
-            ⏱️ Typically responds within 24 hours
-          </span>
-        </div>
-      </div>
-    </>
+      <p className="mt-5 flex items-center justify-center gap-2 text-sm text-fg-3 sm:justify-start">
+        <span className="relative flex size-2">
+          <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent/60"></span>
+          <span className="relative inline-flex size-2 rounded-full bg-accent"></span>
+        </span>
+        Typically responds within 24 hours
+      </p>
+    </div>
   )
 }

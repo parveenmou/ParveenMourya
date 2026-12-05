@@ -7,12 +7,12 @@ automation). Built with **React + Vite + Tailwind CSS v4**.
 
 ```bash
 npm install     # first time only
-npm run dev      # start dev server → http://localhost:5173
+npm run dev      # start dev server → http://localhost:5173/ParveenMourya/
 ```
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Start the dev server with hot-reload (http://localhost:5173) |
+| `npm run dev` | Start the dev server with hot-reload |
 | `npm run build` | Build the production site into `dist/` |
 | `npm run preview` | Preview the production build locally |
 
@@ -24,29 +24,55 @@ Stop the dev server with **Ctrl + C**.
 - **Vite 6** (dev server + build)
 - **Tailwind CSS v4** via `@tailwindcss/vite` (no CDN)
 - **lucide-react** for icons
+- **Self-hosted fonts** via `@fontsource` — Bricolage Grotesque (display), Inter
+  (body), Instrument Serif (italic accent). No third-party font requests.
+
+## 🎨 Design system
+
+Everything is defined once in [`src/index.css`](src/index.css):
+
+- **Tokens** live in the `@theme` block — surfaces (`ink`, `ink-2…4`), text
+  (`fg`, `fg-2`, `fg-3`), the single brand accent (`accent`, `#facc15`), hairlines
+  (`line`, `line-2`) and the three font families. Change a token there and the
+  whole site follows.
+- **Component classes** (`.btn`, `.btn-primary`, `.btn-ghost`, `.chip`, `.eyebrow`,
+  `.serif-accent`, `.spotlight`, `.wrap`) sit in `@layer components`, so Tailwind
+  utilities can still override them.
+- **Motion** is opt-in via attributes/classes: `data-reveal` (scroll reveal; stagger
+  with `style={{ '--d': '120ms' }}`), `.marquee`, `.float-y`. All of it is disabled
+  under `prefers-reduced-motion`.
 
 ## 📁 Structure
 
 ```
 .
-├── index.html               # Vite entry (SEO meta + favicon)
+├── index.html               # Vite entry (SEO, Open Graph, JSON-LD)
 ├── vite.config.js
 ├── public/                  # static assets served as-is
 │   ├── favicon.svg
-│   ├── main-image.png
-│   └── assets/…             # logos + project screenshots
+│   ├── hero-portrait.webp   # hero photo (optimized crop)
+│   ├── og-image.jpg         # 1200×630 social-share card
+│   └── assets/
+│       ├── Logo/            # tool / platform logos
+│       └── work/            # optimized project screenshots (WebP)
 └── src/
-    ├── main.jsx             # app bootstrap (BrowserRouter)
+    ├── main.jsx             # bootstrap (fonts, BrowserRouter)
     ├── App.jsx              # routes
-    ├── index.css            # Tailwind import + custom animations
-    ├── components/          # Navbar, Footer, ContactModal, ContactButtons, Layout
+    ├── index.css            # design tokens + component classes
+    ├── components/          # Layout, Navbar, Footer, ContactModal, ContactButtons, ui
     ├── pages/               # Home, About, Projects
     ├── data/                # content as data (services, projects, skills, timeline, contact)
-    └── hooks/               # useTypewriter, useScrollReveal, usePageMeta
+    └── hooks/               # useTypewriter, useScrollReveal, useSpotlight, usePageMeta, …
 ```
 
 Content lives in `src/data/` — to add a project, skill, or timeline entry, edit the
 relevant array there instead of touching JSX.
+
+### Adding a project to the Home page
+
+1. Add a desktop + mobile screenshot to `public/assets/work/` (WebP, ~930 px wide for
+   desktop, ~560 px wide for mobile; crop out any phone status bar / URL bar first).
+2. Add an entry to `FEATURED_PROJECTS` in `src/data/home.js`.
 
 ## 🌍 Deploying
 
@@ -54,13 +80,12 @@ This is a single-page app. On static hosts, add a catch-all rewrite to `index.ht
 so deep links like `/about` don't 404 on refresh:
 
 - **Vercel / Netlify** — handled automatically.
-- **GitHub Pages** — needs a SPA fallback (copy `index.html` to `404.html`) and a
-  `base` set in `vite.config.js` if served from a sub-path.
-
-## 🗄️ Legacy
-
-The original plain HTML/CSS/JS version is preserved in `legacy-static-site/`
-(git-ignored). Delete that folder once you're confident you no longer need it.
+- **GitHub Pages** — the included workflow (`.github/workflows/deploy.yml`) copies
+  `index.html` to `404.html` as the SPA fallback. The site is served from a sub-path,
+  so `base` in `vite.config.js` is `/ParveenMourya/`. If you change the repo name or
+  move to a custom domain, update `base` **and** the absolute URLs in `index.html`
+  (`canonical`, `og:url`, `og:image`, `twitter:image`) — social crawlers require
+  absolute image URLs.
 
 ## 📧 Contact
 
