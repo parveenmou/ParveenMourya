@@ -32,7 +32,7 @@ function BrowserFrame({ src, domain, title }) {
         </span>
         <span className="w-9" aria-hidden="true" />
       </div>
-      <div className="aspect-[11/10] overflow-hidden bg-ink-3">
+      <div className="aspect-[8/5] overflow-hidden bg-ink-3">
         <img
           src={asset(src)}
           alt={`${title} website — desktop view`}
@@ -48,7 +48,7 @@ function BrowserFrame({ src, domain, title }) {
 function PhoneFrame({ src, title, side }) {
   return (
     <div
-      className={`absolute -bottom-6 w-[23%] min-w-[78px] overflow-hidden rounded-[1.25rem] border-[4px] border-ink-4 bg-ink-4 shadow-[0_20px_50px_rgb(0_0_0/0.7)] ring-1 ring-line-2 transition-transform duration-700 ease-out group-hover:-translate-y-3 sm:rounded-[1.6rem] sm:border-[5px] ${
+      className={`absolute -bottom-6 w-[20%] min-w-[72px] overflow-hidden rounded-[1.25rem] border-[4px] border-ink-4 bg-ink-4 shadow-[0_20px_50px_rgb(0_0_0/0.7)] ring-1 ring-line-2 transition-transform duration-700 ease-out group-hover:-translate-y-3 sm:rounded-[1.6rem] sm:border-[5px] ${
         side === 'left' ? 'left-3 sm:left-8' : 'right-3 sm:right-8'
       }`}
     >
