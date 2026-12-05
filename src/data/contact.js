@@ -1,5 +1,4 @@
 // Single source of truth for all contact details.
-export const PHONE_DISPLAY = '+91 9878878535'
 export const PHONE_TEL = '+919878878535'
 export const WHATSAPP = 'https://wa.me/919878878535'
 export const EMAIL = 'themr.mourya@gmail.com'
