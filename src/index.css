@@ -362,3 +362,61 @@
     mask-image: none;
   }
 }
+
+/* ---------- Mobile: swipe rows + touch behaviour ---------- */
+/* Below `lg`, a `.snap-row` turns a stack/grid into a swipeable row of cards that
+   bleeds to the screen edges; at `lg` and up it is inert, so desktop layouts own it. */
+@layer components {
+  @media (max-width: 1023.98px) {
+    .snap-row {
+      /* Positioned so absolutely-placed descendants (e.g. .sr-only text) are clipped by
+         this scroller instead of stretching the whole page sideways. */
+      position: relative;
+      --pad: clamp(1.25rem, 4vw, 2rem);
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      margin-inline: calc(-1 * var(--pad));
+      padding-inline: var(--pad);
+      scroll-padding-inline: var(--pad);
+      padding-block: 0.25rem 0.5rem;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .snap-row::-webkit-scrollbar {
+      display: none;
+    }
+    .snap-row > * {
+      flex: 0 0 var(--snap-w, 86%);
+      min-width: 0;
+      scroll-snap-align: start;
+    }
+  }
+
+  /* Press feedback (hover doesn't exist on touch). */
+  .btn:active {
+    transform: scale(0.97);
+  }
+  @media (hover: none) {
+    .btn-primary:hover,
+    .btn-ghost:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+}
+
+:where(a, button, summary) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Cards inside a swipe row must be visible even while off-screen horizontally,
+   otherwise scroll-reveal (vertical IntersectionObserver) would leave them blank. */
+@media (max-width: 1023.98px) {
+  .snap-row > [data-reveal] {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+}

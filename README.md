@@ -86,6 +86,16 @@ All of this lives in [`src/data/home.js`](src/data/home.js):
 | Free-audit banner | `OFFER` | The WhatsApp link's pre-typed message is `WHATSAPP_AUDIT` in `src/data/contact.js`. |
 | FAQ | `FAQS` | |
 
+### Mobile patterns
+
+- **`SnapCarousel`** (in `src/components/ui.jsx`) turns a stack/grid into a swipeable row with
+  dots below `lg`; at `lg`+ it is a plain wrapper, so pass the desktop layout with `lg:` classes.
+  Used for Services, Systems, "Also built" and Selected work.
+- **`MobileActionBar`** is the phone-only sticky WhatsApp + Call bar. It appears after the hero and
+  hides when the footer contact block is on screen.
+- When testing overflow on phones, check `document.documentElement.scrollWidth` in a *non-mobile*
+  emulation at ~390px — touch emulation silently zooms out to fit overflowing content.
+
 ## 🌍 Deploying
 
 This is a single-page app. On static hosts, add a catch-all rewrite to `index.html`

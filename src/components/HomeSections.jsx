@@ -1,6 +1,6 @@
 import { ArrowUpRight, CheckCheck, FileText, Mail, Plus } from 'lucide-react'
 import asset from '../utils/asset.js'
-import { Eyebrow, SectionHead } from './ui.jsx'
+import { Eyebrow, SectionHead, SnapCarousel } from './ui.jsx'
 import { WhatsAppIcon } from './BrandIcons.jsx'
 import { EMAIL, WHATSAPP_AUDIT } from '../data/contact.js'
 import { FAQS, MORE_SYSTEMS, OFFER, PROCESS_STEPS, SYSTEMS, TESTIMONIALS } from '../data/home.js'
@@ -112,7 +112,7 @@ function SystemVisual({ s }) {
 
 export function SystemsSection() {
   return (
-    <section id="systems" className="border-t border-line py-20 lg:py-28">
+    <section id="systems" className="border-t border-line py-14 sm:py-20 lg:py-28">
       <div className="wrap">
         <SectionHead
           eyebrow="Systems I've built"
@@ -126,7 +126,7 @@ export function SystemsSection() {
           people can focus on selling.
         </SectionHead>
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <SnapCarousel label="Systems I've built" className="lg:grid lg:grid-cols-2 lg:gap-6" snapWidth="90%">
           {SYSTEMS.map((s, i) => (
             <article
               key={s.title}
@@ -135,7 +135,7 @@ export function SystemsSection() {
               className="group spotlight flex flex-col rounded-3xl border border-line bg-ink-2/60 p-3 sm:p-4"
             >
               {/* Fixed min-height so both cards' text blocks start at the same level. */}
-              <div className="relative flex flex-col justify-center lg:min-h-[32rem] overflow-hidden rounded-2xl border border-line bg-ink-3 px-4 py-8 sm:px-8 sm:py-10">
+              <div className="relative flex flex-col justify-center overflow-hidden rounded-2xl border border-line bg-ink-3 px-3 py-6 sm:px-8 sm:py-10 lg:min-h-[32rem]">
                 <div className="bg-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
                 <div className="relative">
                   <SystemVisual s={s} />
@@ -189,19 +189,24 @@ export function SystemsSection() {
               </div>
             </article>
           ))}
-        </div>
+        </SnapCarousel>
 
-        <div data-reveal className="mt-14">
+        <div data-reveal className="mt-10 sm:mt-14">
           <p className="text-xs font-medium uppercase tracking-[0.18em] text-fg-3">Also built</p>
-          <ul className="mt-4 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
+          <SnapCarousel
+            as="ul"
+            label="Also built"
+            snapWidth="74%"
+            className="mt-4 lg:grid lg:grid-cols-3 lg:gap-px lg:overflow-hidden lg:rounded-2xl lg:border lg:border-line lg:bg-line"
+          >
             {MORE_SYSTEMS.map((m) => (
-              <li key={m.title} className="bg-ink p-6">
+              <li key={m.title} className="bg-ink p-5 max-lg:rounded-2xl max-lg:border max-lg:border-line lg:p-6">
                 <span className="chip">{m.status}</span>
                 <h4 className="mt-4 font-display text-lg font-semibold text-fg">{m.title}</h4>
                 <p className="mt-2 text-sm leading-relaxed text-fg-2">{m.desc}</p>
               </li>
             ))}
-          </ul>
+          </SnapCarousel>
         </div>
       </div>
     </section>
@@ -210,7 +215,7 @@ export function SystemsSection() {
 
 export function ProcessSection() {
   return (
-    <section id="process" className="border-t border-line py-20 lg:py-28">
+    <section id="process" className="border-t border-line py-14 sm:py-20 lg:py-28">
       <div className="wrap">
         <SectionHead
           eyebrow="How I work"
@@ -229,11 +234,15 @@ export function ProcessSection() {
               key={p.title}
               data-reveal
               style={{ '--d': `${i * 80}ms` }}
-              className="spotlight bg-ink p-7 sm:p-9"
+              className="spotlight flex items-start gap-4 bg-ink p-5 sm:block sm:p-7 lg:p-9"
             >
-              <span className="font-display text-sm tabular-nums text-accent">0{i + 1}</span>
-              <h3 className="mt-5 font-display text-xl font-semibold text-fg">{p.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-fg-2">{p.desc}</p>
+              <span className="grid size-9 shrink-0 place-items-center rounded-full border border-accent/40 font-display text-sm tabular-nums text-accent max-sm:bg-accent/10 sm:size-auto sm:place-items-start sm:border-0">
+                0{i + 1}
+              </span>
+              <div>
+                <h3 className="font-display text-lg font-semibold text-fg sm:mt-5 sm:text-xl">{p.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-fg-2 sm:mt-3">{p.desc}</p>
+              </div>
             </li>
           ))}
         </ol>
@@ -246,7 +255,7 @@ export function ProcessSection() {
 export function TestimonialsSection() {
   if (!TESTIMONIALS.length) return null
   return (
-    <section id="testimonials" className="border-t border-line bg-ink-2/60 py-20 lg:py-28">
+    <section id="testimonials" className="border-t border-line bg-ink-2/60 py-14 sm:py-20 lg:py-28">
       <div className="wrap">
         <SectionHead
           eyebrow="Kind words"
@@ -276,7 +285,7 @@ export function TestimonialsSection() {
 
 export function OfferSection() {
   return (
-    <section aria-labelledby="offer-title" className="wrap pb-20 lg:pb-28">
+    <section aria-labelledby="offer-title" className="wrap pb-14 sm:pb-20 lg:pb-28">
       <div
         data-reveal
         className="relative overflow-hidden rounded-[2rem] border border-accent/30 bg-ink-2 px-6 py-12 sm:px-12 sm:py-16 lg:flex lg:items-center lg:justify-between lg:gap-12"
@@ -317,7 +326,7 @@ export function OfferSection() {
 
 export function FaqSection() {
   return (
-    <section id="faq" className="border-t border-line bg-ink-2/60 py-20 lg:py-28">
+    <section id="faq" className="border-t border-line bg-ink-2/60 py-14 sm:py-20 lg:py-28">
       <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div data-reveal>
           <Eyebrow>FAQ</Eyebrow>

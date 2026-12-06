@@ -50,7 +50,7 @@ export default function About() {
       </section>
 
       {/* ===== MY STORY ===== */}
-      <section className="border-t border-line py-20 lg:py-28">
+      <section className="border-t border-line py-14 sm:py-20 lg:py-28">
         <div className="wrap grid gap-14 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
           <div>
             <div data-reveal>
@@ -101,7 +101,7 @@ export default function About() {
       </section>
 
       {/* ===== CORE VALUES ===== */}
-      <section className="border-t border-line bg-ink-2/60 py-20 lg:py-28">
+      <section className="border-t border-line bg-ink-2/60 py-14 sm:py-20 lg:py-28">
         <div className="wrap">
           <SectionHead
             eyebrow="Principles"
@@ -137,7 +137,7 @@ export default function About() {
       </section>
 
       {/* ===== ACADEMIC ===== */}
-      <section className="border-t border-line py-20 lg:py-28">
+      <section className="border-t border-line py-14 sm:py-20 lg:py-28">
         <div className="wrap">
           <SectionHead
             eyebrow="Education"
@@ -180,7 +180,7 @@ export default function About() {
       </section>
 
       {/* ===== SKILLS ===== */}
-      <section id="skills" className="border-t border-line bg-ink-2/60 py-20 lg:py-28">
+      <section id="skills" className="border-t border-line bg-ink-2/60 py-14 sm:py-20 lg:py-28">
         <div className="wrap">
           <SectionHead
             eyebrow="Toolkit"
@@ -224,7 +224,7 @@ export default function About() {
       </section>
 
       {/* ===== RESULTS ===== */}
-      <section className="border-t border-line py-20 lg:py-28">
+      <section className="border-t border-line py-14 sm:py-20 lg:py-28">
         <div className="wrap">
           <SectionHead
             eyebrow="By the numbers"
@@ -239,7 +239,7 @@ export default function About() {
       </section>
 
       {/* ===== WHY PARTNER ===== */}
-      <section className="border-t border-line bg-ink-2/60 py-20 lg:py-28">
+      <section className="border-t border-line bg-ink-2/60 py-14 sm:py-20 lg:py-28">
         <div className="wrap">
           <SectionHead
             eyebrow="Working together"

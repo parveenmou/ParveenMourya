@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Children, useEffect, useMemo, useRef, useState } from 'react'
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion.js'
 
 /** Small uppercase label with a leading rule. */
@@ -14,7 +14,7 @@ export function SectionHead({ eyebrow, title, children, align = 'split', classNa
   return (
     <div
       data-reveal
-      className={`mb-12 lg:mb-16 ${
+      className={`mb-8 sm:mb-12 lg:mb-16 ${
         align === 'split'
           ? 'grid items-end gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16'
           : 'mx-auto max-w-3xl text-center'
@@ -116,5 +116,90 @@ export function StatsGrid({ items, cols = 'lg:grid-cols-4' }) {
         </div>
       ))}
     </div>
+  )
+}
+
+/**
+ * Swipeable card row on phones/tablets (scroll-snap + dots); on `lg`+ it is just a
+ * wrapper, so pass the desktop layout via `className` using `lg:` utilities
+ * (e.g. "lg:grid lg:grid-cols-2 lg:gap-6"). Children are the cards.
+ */
+export function SnapCarousel({ as: Tag = 'div', label, className = '', snapWidth = '86%', children }) {
+  const ref = useRef(null)
+  const [active, setActive] = useState(0)
+  const reduced = usePrefersReducedMotion()
+  const count = Children.toArray(children).length
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const kids = el.children
+      if (!kids.length) return
+      const base = kids[0].offsetLeft
+      const left = el.scrollLeft
+      if (left + el.clientWidth >= el.scrollWidth - 2) return setActive(kids.length - 1)
+      let best = 0
+      let bestD = Infinity
+      for (let i = 0; i < kids.length; i++) {
+        const d = Math.abs(kids[i].offsetLeft - base - left)
+        if (d < bestD) {
+          bestD = d
+          best = i
+        }
+      }
+      setActive(best)
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    el.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      el.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(raf)
+    }
+  }, [])
+
+  const goTo = (i) => {
+    const el = ref.current
+    const kids = el?.children
+    if (!kids?.[i]) return
+    el.scrollTo({ left: kids[i].offsetLeft - kids[0].offsetLeft, behavior: reduced ? 'auto' : 'smooth' })
+  }
+
+  return (
+    <>
+      <Tag
+        ref={ref}
+        role={Tag === 'div' ? 'region' : undefined}
+        aria-label={label}
+        className={`snap-row ${className}`}
+        style={{ '--snap-w': snapWidth }}
+      >
+        {children}
+      </Tag>
+      {count > 1 && (
+        <div className="mt-4 flex items-center justify-center lg:hidden">
+          {Array.from({ length: count }, (_, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => goTo(i)}
+              aria-label={`${label}: show ${i + 1} of ${count}`}
+              aria-current={i === active ? 'true' : undefined}
+              className="grid h-8 min-w-6 place-items-center px-1"
+            >
+              <span
+                className={`block h-1.5 rounded-full transition-all duration-300 ${
+                  i === active ? 'w-6 bg-accent' : 'w-1.5 bg-white/25'
+                }`}
+              />
+            </button>
+          ))}
+        </div>
+      )}
+    </>
   )
 }

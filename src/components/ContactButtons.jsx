@@ -60,7 +60,7 @@ export default function ContactButtons({ exclude = [] }) {
             <a
               href={href}
               {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              className={`group spotlight flex items-center gap-4 rounded-2xl border p-4 transition-colors sm:p-5 ${
+              className={`group spotlight flex items-center gap-4 rounded-2xl border p-4 transition-[color,background-color,border-color,transform] active:scale-[0.985] sm:p-5 ${
                 primary
                   ? 'border-accent/40 bg-accent/[0.06] hover:border-accent'
                   : 'border-line bg-ink-3 hover:border-line-2'

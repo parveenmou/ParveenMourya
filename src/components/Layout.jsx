@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import Navbar from './Navbar.jsx'
 import Footer from './Footer.jsx'
 import ContactModal from './ContactModal.jsx'
+import MobileActionBar from './MobileActionBar.jsx'
 import useScrollReveal from '../hooks/useScrollReveal.js'
 import useSpotlight from '../hooks/useSpotlight.js'
 
@@ -28,6 +29,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <MobileActionBar />
       <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
     </div>
   )

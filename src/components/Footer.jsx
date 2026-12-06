@@ -42,7 +42,7 @@ export default function Footer() {
         className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[820px] -translate-x-1/2 rounded-full bg-accent/[0.07] blur-[120px]"
       />
 
-      <div className="wrap relative py-20 lg:py-28">
+      <div className="wrap relative py-14 sm:py-20 lg:py-28">
         <div data-reveal>
           <span className="eyebrow">Let's talk</span>
           <h2 className="mt-6 max-w-4xl font-display text-[clamp(2.4rem,6.5vw,5.5rem)] font-semibold leading-[1] tracking-tight text-fg">

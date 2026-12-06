@@ -41,7 +41,7 @@ export default function Projects() {
       </section>
 
       {/* ===== EXPERIENCED IN ===== */}
-      <section className="border-t border-line py-20 lg:py-28">
+      <section className="border-t border-line py-14 sm:py-20 lg:py-28">
         <div className="wrap">
           <SectionHead
             eyebrow="Expertise"
@@ -78,7 +78,7 @@ export default function Projects() {
       </section>
 
       {/* ===== FEATURED PROJECTS ===== */}
-      <section className="border-t border-line bg-ink-2/60 py-20 lg:py-28">
+      <section className="border-t border-line bg-ink-2/60 py-14 sm:py-20 lg:py-28">
         <div className="wrap">
           <SectionHead
             eyebrow="Case studies"
@@ -147,7 +147,7 @@ export default function Projects() {
       </section>
 
       {/* ===== BY THE NUMBERS ===== */}
-      <section className="border-t border-line py-20 lg:py-28">
+      <section className="border-t border-line py-14 sm:py-20 lg:py-28">
         <div className="wrap">
           <SectionHead
             eyebrow="Impact"
@@ -162,7 +162,7 @@ export default function Projects() {
       </section>
 
       {/* ===== TIMELINE ===== */}
-      <section className="border-t border-line bg-ink-2/60 py-20 lg:py-28">
+      <section className="border-t border-line bg-ink-2/60 py-14 sm:py-20 lg:py-28">
         <div className="wrap">
           <SectionHead
             eyebrow="Trajectory"

@@ -4,7 +4,7 @@ import asset from '../utils/asset.js'
 import useTypewriter from '../hooks/useTypewriter.js'
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion.js'
 import usePageMeta from '../hooks/usePageMeta.js'
-import { SectionHead, StatsGrid } from '../components/ui.jsx'
+import { SectionHead, SnapCarousel, StatsGrid } from '../components/ui.jsx'
 import {
   FaqSection,
   OfferSection,
@@ -74,7 +74,10 @@ function PhoneFrame({ src, title, side }) {
 function ProjectCase({ p, index }) {
   const flip = index % 2 === 1
   return (
-    <article data-reveal className="group grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+    <article
+      data-reveal
+      className="group grid items-center gap-10 max-lg:content-start max-lg:items-start max-lg:gap-5 max-lg:rounded-3xl max-lg:border max-lg:border-line max-lg:bg-ink max-lg:p-3 max-lg:pb-6 lg:grid-cols-12 lg:gap-14"
+    >
       {/* Visual: mouse users can click it; keyboard / screen-reader users get the CTA below. */}
       <a
         href={p.url}
@@ -91,16 +94,16 @@ function ProjectCase({ p, index }) {
         </div>
       </a>
 
-      <div className="lg:col-span-5">
+      <div className="max-lg:px-3 lg:col-span-5">
         <div className="flex items-center gap-3 text-sm text-fg-3">
           <span className="font-display tabular-nums text-fg-2">0{index + 1}</span>
           <span className="h-px w-8 bg-line-2" aria-hidden="true" />
           <span>{p.domain}</span>
         </div>
-        <h3 className="mt-5 font-display text-3xl font-semibold leading-tight tracking-tight text-fg sm:text-4xl">
+        <h3 className="mt-4 font-display text-2xl font-semibold leading-tight tracking-tight text-fg sm:text-4xl lg:mt-5 lg:text-4xl">
           {p.title}
         </h3>
-        <p className="mt-4 leading-relaxed text-fg-2">{p.desc}</p>
+        <p className="mt-3 text-[0.95rem] leading-relaxed text-fg-2 sm:text-base lg:mt-4">{p.desc}</p>
         <ul className="mt-6 flex flex-wrap gap-2">
           {p.tags.map((t) => (
             <li key={t} className="chip">
@@ -108,7 +111,7 @@ function ProjectCase({ p, index }) {
             </li>
           ))}
         </ul>
-        <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-8">
+        <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-6 max-lg:w-full max-lg:py-4 lg:mt-8">
           Visit live site
           <ArrowUpRight className="size-4" />
           <span className="sr-only"> — {p.title} (opens in a new tab)</span>
@@ -147,7 +150,7 @@ export default function Home() {
   return (
     <>
       {/* ===== HERO ===== */}
-      <section id="home" className="relative overflow-hidden pb-16 pt-32 sm:pt-40 lg:pb-24 lg:pt-44">
+      <section id="home" className="relative overflow-hidden pb-12 pt-28 sm:pb-16 sm:pt-40 lg:pb-24 lg:pt-44">
         <div className="bg-grid pointer-events-none absolute inset-x-0 top-0 h-[720px]" aria-hidden="true" />
         <div
           className="pointer-events-none absolute -right-40 top-8 size-[560px] rounded-full bg-accent/10 blur-[140px]"
@@ -190,12 +193,17 @@ export default function Home() {
             </div>
 
             <div data-reveal style={{ '--d': '300ms' }} className="mt-10 flex flex-wrap gap-3">
-              <a href={WHATSAPP_AUDIT} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+              <a
+                href={WHATSAPP_AUDIT}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary max-sm:flex-1 max-sm:py-4"
+              >
                 Get a free audit
                 <ArrowUpRight className="size-4" />
                 <span className="sr-only"> (opens WhatsApp in a new tab)</span>
               </a>
-              <Link to="/projects" className="btn btn-ghost">
+              <Link to="/projects" className="btn btn-ghost max-sm:flex-1 max-sm:py-4">
                 View my work
               </Link>
             </div>
@@ -217,14 +225,14 @@ export default function Home() {
             className="relative mx-auto w-full max-w-sm sm:max-w-md lg:max-w-none lg:justify-self-end"
           >
             <div className="absolute -inset-6 rounded-[2.5rem] bg-accent/15 blur-3xl" aria-hidden="true" />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-line-2 bg-ink-3">
+            <div className="relative aspect-square overflow-hidden rounded-[2rem] border border-line-2 bg-ink-3 sm:aspect-[4/5]">
               <img
                 src={asset('/hero-portrait.webp')}
                 width="706"
                 height="882"
                 fetchPriority="high"
                 alt="Portrait of Parveen Kumar, web developer and Meta Ads manager"
-                className="size-full object-cover"
+                className="size-full object-cover object-[50%_22%] sm:object-center"
               />
               <div className="absolute inset-0 bg-linear-to-t from-ink/80 via-transparent to-transparent" />
 
@@ -299,12 +307,12 @@ export default function Home() {
       </section>
 
       {/* ===== STATS ===== */}
-      <section aria-label="Results at a glance" className="wrap py-16 lg:py-24">
+      <section aria-label="Results at a glance" className="wrap py-12 sm:py-16 lg:py-24">
         <StatsGrid items={STATS_BAR} />
       </section>
 
       {/* ===== SERVICES ===== */}
-      <section id="services" className="pb-20 lg:pb-28">
+      <section id="services" className="pb-14 sm:pb-20 lg:pb-28">
         <div className="wrap">
           <SectionHead
             eyebrow="Services"
@@ -317,13 +325,13 @@ export default function Home() {
             I build high-performing websites, scale profitable ads, and automate workflows with AI.
           </SectionHead>
 
-          <ol className="border-t border-line">
+          <SnapCarousel as="ol" label="Services" className="lg:border-t lg:border-line" snapWidth="88%">
             {SERVICES.map((s, i) => (
               <li
                 key={s.title}
                 data-reveal
                 style={{ '--d': `${i * 80}ms` }}
-                className="group spotlight grid gap-7 border-b border-line py-10 lg:grid-cols-[3.5rem_minmax(0,1.2fr)_minmax(0,1fr)_12rem] lg:gap-10 lg:py-14"
+                className="group spotlight grid content-start gap-6 max-lg:rounded-3xl max-lg:border max-lg:border-line max-lg:bg-ink-2/60 max-lg:p-6 lg:grid-cols-[3.5rem_minmax(0,1.2fr)_minmax(0,1fr)_12rem] lg:gap-10 lg:border-b lg:border-line lg:py-14"
               >
                 <span className="font-display text-sm tabular-nums text-fg-3">0{i + 1}</span>
 
@@ -364,7 +372,7 @@ export default function Home() {
                 </div>
               </li>
             ))}
-          </ol>
+          </SnapCarousel>
         </div>
       </section>
 
@@ -372,7 +380,7 @@ export default function Home() {
       <SystemsSection />
 
       {/* ===== SELECTED WORK ===== */}
-      <section id="work" className="border-t border-line bg-ink-2/60 py-20 lg:py-28">
+      <section id="work" className="border-t border-line bg-ink-2/60 py-14 sm:py-20 lg:py-28">
         <div className="wrap">
           <SectionHead
             eyebrow="Selected work"
@@ -389,11 +397,11 @@ export default function Home() {
             </Link>
           </SectionHead>
 
-          <div className="space-y-24 lg:space-y-32">
+          <SnapCarousel label="Selected work" className="lg:space-y-32" snapWidth="88%">
             {FEATURED_PROJECTS.map((p, i) => (
               <ProjectCase key={p.title} p={p} index={i} />
             ))}
-          </div>
+          </SnapCarousel>
         </div>
       </section>
 

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
-import { EMAIL } from '../data/contact.js'
+import { ArrowUpRight, Menu, Phone, X } from 'lucide-react'
+import { WhatsAppIcon } from './BrandIcons.jsx'
+import { EMAIL, PHONE_TEL, WHATSAPP } from '../data/contact.js'
 
 const LINKS = [
   { to: '/', label: 'Home' },
@@ -141,7 +142,26 @@ export default function Navbar({ onOpenContact }) {
             </li>
           ))}
         </ul>
-        <div className="space-y-4">
+        <div className="space-y-3">
+          <div className="grid grid-cols-2 gap-3">
+            <a
+              href={WHATSAPP}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 rounded-2xl bg-[#25D366] py-4 text-sm font-semibold text-[#062b12] transition-transform active:scale-[0.97]"
+            >
+              <WhatsAppIcon className="size-5" />
+              WhatsApp
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a
+              href={`tel:${PHONE_TEL}`}
+              className="flex items-center justify-center gap-2 rounded-2xl border border-line-2 bg-white/[0.05] py-4 text-sm font-semibold text-fg transition-transform active:scale-[0.97]"
+            >
+              <Phone className="size-4" />
+              Call me
+            </a>
+          </div>
           <button
             onClick={() => {
               setOpen(false)
@@ -152,7 +172,7 @@ export default function Navbar({ onOpenContact }) {
             Let's talk
             <ArrowUpRight className="size-4" />
           </button>
-          <a href={`mailto:${EMAIL}`} className="block text-center text-sm text-fg-3">
+          <a href={`mailto:${EMAIL}`} className="block py-1 text-center text-sm text-fg-3">
             {EMAIL}
           </a>
         </div>
