@@ -37,6 +37,22 @@
     />
     <meta name="twitter:image" content="https://parveenmou.github.io/ParveenMourya/og-image.jpg" />
 
+    <!-- Start fetching the hero photo right away (Home only) instead of waiting for the JS bundle. -->
+    <script>
+      ;(function () {
+        var base = '%BASE_URL%'
+        var p = location.pathname
+        if (p === base || p + '/' === base) {
+          var l = document.createElement('link')
+          l.rel = 'preload'
+          l.as = 'image'
+          l.href = base + 'hero-portrait.webp'
+          l.setAttribute('fetchpriority', 'high')
+          document.head.appendChild(l)
+        }
+      })()
+    </script>
+
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",

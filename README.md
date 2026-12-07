@@ -53,7 +53,7 @@ Everything is defined once in [`src/index.css`](src/index.css):
 │   ├── hero-portrait.webp   # hero photo (optimized crop)
 │   ├── og-image.jpg         # 1200×630 social-share card
 │   └── assets/
-│       ├── Logo/            # tool / platform logos
+│       ├── Logo/            # original (unused) logo files — live logos are inline SVG
 │       └── work/            # optimized project screenshots (WebP)
 └── src/
     ├── main.jsx             # bootstrap (fonts, BrowserRouter)
@@ -72,7 +72,18 @@ relevant array there instead of touching JSX.
 
 1. Add a desktop + mobile screenshot to `public/assets/work/` (WebP, ~930 px wide for
    desktop, ~560 px wide for mobile; crop out any phone status bar / URL bar first).
-2. Add an entry to `FEATURED_PROJECTS` in `src/data/home.js`.
+2. Also add two smaller variants next to each: `<name>-desktop-640.webp` (640 px wide) and
+   `<name>-mobile-280.webp` (280 px wide). Phones download these instead of the full-size files
+   (about 65% fewer bytes); `LazyImage` picks the right one automatically.
+3. Add an entry to `FEATURED_PROJECTS` in `src/data/home.js`.
+
+### Images & icons
+
+- **Tool / platform logos are inline SVG** (`src/data/toolIcons.js` + `ToolLogo`), so they cost no
+  network requests. To add one, add `{ title, color, path }` to `TOOL_ICONS` (24×24 path, e.g. from
+  Simple Icons) and reference its key as `icon:` in `src/data/home.js`.
+- **Photos use `LazyImage`**: native lazy loading, a shimmer placeholder, a fade-in, and responsive
+  `srcset`. Only the hero photo is eager (and preloaded from `index.html`).
 
 ### Editing the Home page sections
 

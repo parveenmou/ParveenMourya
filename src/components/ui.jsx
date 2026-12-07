@@ -162,6 +162,27 @@ export function SnapCarousel({ as: Tag = 'div', label, className = '', snapWidth
     }
   }, [])
 
+  // Native lazy-loading measures distance from the viewport, so cards further along a
+  // horizontal row can stay unloaded even when the row is on screen. When a *scrollable*
+  // row nears the viewport, load all of its images at once so swiping never waits.
+  useEffect(() => {
+    const el = ref.current
+    if (!el || !('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        io.disconnect()
+        if (el.scrollWidth <= el.clientWidth + 4) return // desktop layout: keep normal lazy loading
+        el.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+          img.loading = 'eager'
+        })
+      },
+      { rootMargin: '700px 0px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
   const goTo = (i) => {
     const el = ref.current
     const kids = el?.children

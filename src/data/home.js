@@ -29,16 +29,16 @@ export const STATS_BAR = [
 
 // Logos for the "tools I work with" marquee.
 export const TOOLS = [
-  { src: '/assets/logos/shopify.webp', label: 'Shopify' },
-  { src: '/assets/logos/meta.webp', label: 'Meta Ads' },
-  { src: '/assets/logos/react.webp', label: 'React' },
-  { src: '/assets/logos/claude.webp', label: 'Claude' },
-  { src: '/assets/logos/google-ads.webp', label: 'Google Ads' },
-  { src: '/assets/logos/wordpress.webp', label: 'WordPress' },
-  { src: '/assets/logos/gpt.webp', label: 'GPT' },
-  { src: '/assets/logos/youtube.webp', label: 'YouTube Ads' },
-  { src: '/assets/logos/gemini.webp', label: 'Gemini' },
-  { src: '/assets/logos/bolt.webp', label: 'Bolt' },
+  { icon: 'shopify', label: 'Shopify' },
+  { icon: 'meta', label: 'Meta Ads' },
+  { icon: 'react', label: 'React' },
+  { icon: 'claude', label: 'Claude' },
+  { icon: 'google-ads', label: 'Google Ads' },
+  { icon: 'wordpress', label: 'WordPress' },
+  { icon: 'gpt', label: 'GPT' },
+  { icon: 'youtube', label: 'YouTube Ads' },
+  { icon: 'gemini', label: 'Gemini' },
+  { icon: 'bolt', label: 'Bolt' },
 ]
 
 export const SERVICES = [
@@ -50,10 +50,10 @@ export const SERVICES = [
     items: ['React', 'Webflow', 'Shopify', 'WordPress'],
     poweredLabel: 'Powered By',
     logos: [
-      { src: '/assets/logos/shopify.webp', label: 'Shopify' },
-      { src: '/assets/logos/wordpress.webp', label: 'WordPress' },
-      { src: '/assets/logos/react.webp', label: 'React' },
-      { src: '/assets/logos/claude.webp', label: 'Claude (AI-Assisted Dev)' },
+      { icon: 'shopify', label: 'Shopify' },
+      { icon: 'wordpress', label: 'WordPress' },
+      { icon: 'react', label: 'React' },
+      { icon: 'claude', label: 'Claude (AI-Assisted Dev)' },
     ],
   },
   {
@@ -64,9 +64,9 @@ export const SERVICES = [
     items: ['Meta Ads', 'Google Ads', 'YouTube Ads'],
     poweredLabel: 'Expertise In',
     logos: [
-      { src: '/assets/logos/meta.webp', label: 'Meta Ads' },
-      { src: '/assets/logos/google-ads.webp', label: 'Google Ads' },
-      { src: '/assets/logos/youtube.webp', label: 'YouTube Ads' },
+      { icon: 'meta', label: 'Meta Ads' },
+      { icon: 'google-ads', label: 'Google Ads' },
+      { icon: 'youtube', label: 'YouTube Ads' },
     ],
   },
   {
@@ -77,10 +77,10 @@ export const SERVICES = [
     items: ['GPT', 'Claude', 'Gemini', 'Bolt'],
     poweredLabel: 'Powered By',
     logos: [
-      { src: '/assets/logos/claude.webp', label: 'Claude' },
-      { src: '/assets/logos/gpt.webp', label: 'GPT' },
-      { src: '/assets/logos/gemini.webp', label: 'Gemini' },
-      { src: '/assets/logos/bolt.webp', label: 'Bolt' },
+      { icon: 'claude', label: 'Claude' },
+      { icon: 'gpt', label: 'GPT' },
+      { icon: 'gemini', label: 'Gemini' },
+      { icon: 'bolt', label: 'Bolt' },
     ],
   },
 ]

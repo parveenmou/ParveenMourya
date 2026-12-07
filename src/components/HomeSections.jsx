@@ -1,5 +1,5 @@
 import { ArrowUpRight, CheckCheck, FileText, Mail, Plus } from 'lucide-react'
-import asset from '../utils/asset.js'
+import LazyImage from './LazyImage.jsx'
 import { Eyebrow, SectionHead, SnapCarousel } from './ui.jsx'
 import { WhatsAppIcon } from './BrandIcons.jsx'
 import { EMAIL, WHATSAPP_AUDIT } from '../data/contact.js'
@@ -96,13 +96,13 @@ function InventoryMock() {
 function SystemVisual({ s }) {
   if (s.image) {
     return (
-      <img
-        src={asset(s.image)}
-        alt={`${s.title} — screenshot`}
-        loading="lazy"
-        decoding="async"
-        className="mx-auto max-h-80 w-full rounded-xl border border-line-2 object-cover object-top"
-      />
+      <div className="relative mx-auto aspect-[4/3] max-h-80 w-full overflow-hidden rounded-xl border border-line-2 bg-ink-4">
+        <LazyImage
+          src={s.image}
+          alt={`${s.title} — screenshot`}
+          className="size-full object-cover object-top"
+        />
+      </div>
     )
   }
   return s.visual === 'whatsapp' ? <WhatsAppMock /> : <InventoryMock />

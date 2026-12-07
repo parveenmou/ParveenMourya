@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Lock } from 'lucide-react'
 import asset from '../utils/asset.js'
+import LazyImage from '../components/LazyImage.jsx'
+import ToolLogo from '../components/ToolLogo.jsx'
 import useTypewriter from '../hooks/useTypewriter.js'
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion.js'
 import usePageMeta from '../hooks/usePageMeta.js'
@@ -40,12 +42,15 @@ function BrowserFrame({ src, domain, title }) {
         </span>
         <span className="w-9" aria-hidden="true" />
       </div>
-      <div className="aspect-[8/5] overflow-hidden bg-ink-3">
-        <img
-          src={asset(src)}
+      <div className="relative aspect-[8/5] overflow-hidden bg-ink-3">
+        <LazyImage
+          src={src}
+          variants={[640]}
+          fullWidth={960}
+          sizes="(min-width: 1024px) 640px, calc(88vw - 24px)"
+          width={960}
+          height={600}
           alt={`${title} website — desktop view`}
-          loading="lazy"
-          decoding="async"
           className="size-full object-cover object-top transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
         />
       </div>
@@ -60,13 +65,18 @@ function PhoneFrame({ src, title, side }) {
         side === 'left' ? 'left-3 sm:left-8' : 'right-3 sm:right-8'
       }`}
     >
-      <img
-        src={asset(src)}
-        alt={`${title} website — mobile view`}
-        loading="lazy"
-        decoding="async"
-        className="block aspect-[560/1073] w-full object-cover object-top"
-      />
+      <div className="relative">
+        <LazyImage
+          src={src}
+          variants={[280]}
+          fullWidth={560}
+          sizes="(min-width: 1024px) 130px, 80px"
+          width={560}
+          height={1073}
+          alt={`${title} website — mobile view`}
+          className="block aspect-[560/1073] w-full object-cover object-top"
+        />
+      </div>
     </div>
   )
 }
@@ -241,7 +251,7 @@ export default function Home() {
                 className="group absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-ink/60 p-4 backdrop-blur-xl transition-colors hover:border-accent/40"
               >
                 <span className="min-w-0">
-                  <span className="block truncate text-[0.7rem] font-medium uppercase tracking-[0.14em] text-fg-3">
+                  <span className="block text-[0.65rem] font-medium uppercase leading-snug tracking-[0.14em] text-fg-3 sm:text-[0.7rem]">
                     Web Developer &amp; Meta Ads Manager
                   </span>
                   <span className="mt-0.5 block font-display text-lg font-semibold text-fg">
@@ -255,26 +265,27 @@ export default function Home() {
               </Link>
             </div>
 
-            {HERO_METRICS.map(({ icon: Icon, value, label }, i) => (
-              <div
-                key={label}
-                className={`absolute flex items-center gap-3 rounded-2xl border border-line-2 bg-ink/80 py-3 pl-3 pr-5 shadow-2xl backdrop-blur-xl ${
-                  i === 0
-                    ? 'float-y -left-3 top-10 sm:-left-10'
-                    : 'float-y-slow -right-3 top-[44%] sm:-right-8'
-                }`}
-              >
-                <span className="grid size-10 place-items-center rounded-xl bg-accent/15 text-accent">
-                  <Icon className="size-5" />
-                </span>
-                <span>
-                  <span className="block font-display text-xl font-semibold leading-none text-fg">{value}</span>
-                  <span className="mt-1 block text-[0.7rem] font-medium uppercase tracking-wider text-fg-3">
-                    {label}
+            {/* Phones: a tidy, static 2-up row under the photo. sm+: floating chips over the photo edges. */}
+            <div className="mt-3 grid grid-cols-2 gap-3 sm:contents">
+              {HERO_METRICS.map(({ icon: Icon, value, label }, i) => (
+                <div
+                  key={label}
+                  className={`flex items-center gap-3 rounded-2xl border border-line-2 bg-ink-3 p-3 sm:absolute sm:bg-ink/80 sm:py-3 sm:pl-3 sm:pr-5 sm:shadow-2xl sm:backdrop-blur-xl ${
+                    i === 0 ? 'float-y sm:-left-10 sm:top-10' : 'float-y-slow sm:-right-8 sm:top-[44%]'
+                  }`}
+                >
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent/15 text-accent">
+                    <Icon className="size-5" />
                   </span>
-                </span>
-              </div>
-            ))}
+                  <span className="min-w-0">
+                    <span className="block font-display text-xl font-semibold leading-none text-fg">{value}</span>
+                    <span className="mt-1 block text-[0.65rem] font-medium uppercase tracking-wider text-fg-3 sm:text-[0.7rem]">
+                      {label}
+                    </span>
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -292,13 +303,7 @@ export default function Home() {
                 aria-hidden={i >= TOOLS.length ? 'true' : undefined}
                 className="marquee-item flex items-center gap-3"
               >
-                <img
-                  src={asset(t.src)}
-                  alt=""
-                  width="36"
-                  height="36"
-                  className="size-9 rounded-lg bg-white object-cover ring-1 ring-white/10"
-                />
+                <ToolLogo name={t.icon} decorative className="size-9 rounded-lg" />
                 <span className="font-display text-lg font-medium text-fg-2">{t.label}</span>
               </div>
             ))}
@@ -359,12 +364,10 @@ export default function Home() {
                   <ul className="mt-3 flex gap-2">
                     {s.logos.map((logo) => (
                       <li key={logo.label}>
-                        <img
-                          src={asset(logo.src)}
-                          alt={logo.label}
-                          title={logo.label}
-                          loading="lazy"
-                          className="size-10 rounded-xl bg-white object-cover ring-1 ring-white/10 transition-transform duration-300 group-hover:-translate-y-1"
+                        <ToolLogo
+                          name={logo.icon}
+                          label={logo.label}
+                          className="size-10 rounded-xl transition-transform duration-300 group-hover:-translate-y-1"
                         />
                       </li>
                     ))}
